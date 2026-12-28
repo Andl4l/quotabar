@@ -423,6 +423,125 @@
     .demo-notif strong { display: block; font-size: 12px; margin-bottom: 2px; }
     .demo-notif span { color: var(--w-muted); }
 
+    /* Windows 11 taskbar & popup overrides inside hero demo */
+    .win-only { display: none; }
+    .demo-stage[data-os="win"] .mac-only { display: none; }
+    .demo-stage[data-os="win"] .win-only { display: flex; }
+    .demo-stage[data-os="win"] .demo-panel {
+      border-radius: 6px;
+      padding: 14px;
+    }
+    .dp-win-actions {
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+    .demo-stage[data-os="win"] .dp-win-actions { display: inline-flex; }
+    .demo-stage[data-os="win"] .dp-mac-time { display: none; }
+    .dp-win-btn {
+      font-size: 10px;
+      font-family: var(--sans);
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 1px solid var(--w-border);
+      background: rgba(128, 128, 128, 0.12);
+      color: var(--w-text);
+      line-height: 1.4;
+    }
+    .dp-win-foot {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid var(--w-border);
+      font-size: 10.5px;
+      color: var(--w-muted);
+      font-family: var(--mono);
+    }
+    .demo-stage[data-os="win"] .dp-win-foot { display: flex; }
+    .demo-stage[data-os="win"] .demo-notif {
+      border-radius: 6px;
+    }
+    .win-taskbar {
+      width: 100%;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 8px;
+      background: var(--w-bar);
+      border: 1px solid var(--w-border);
+      color: var(--w-muted);
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+    .win-tb-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--w-muted);
+      font-size: 10px;
+    }
+    .win-tb-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .win-tray-gauge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+      background: rgba(128, 128, 128, 0.16);
+      color: var(--w-ok);
+    }
+    .win-tray-gauge.low { color: var(--w-danger); }
+    .win-clock {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      line-height: 1.1;
+      font-size: 10px;
+      color: var(--w-text);
+    }
+    .win-clock span { color: var(--w-muted); font-size: 9px; }
+
+    /* Mini Windows taskbar preview inside feature tab */
+    .win-mini-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      margin-bottom: 14px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .win-mini-tray {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+    .win-mini-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 7px;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ok);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
     .demo-controls {
       width: 100%;
       max-width: 340px;
@@ -1102,8 +1221,8 @@
       </div>
 
       <div class="demo-wrap">
-        <div class="demo-stage" id="demoStage" data-preview="dark">
-          <div class="demo-menubar" aria-label="Simulated macOS menu bar">
+        <div class="demo-stage" id="demoStage" data-preview="dark" data-os="mac">
+          <div class="demo-menubar mac-only" aria-label="Simulated macOS menu bar">
             <span>53°C</span>
             <span>80%</span>
             <span class="mb-item" id="mbItem">
@@ -1116,10 +1235,19 @@
             <span>17:20</span>
           </div>
 
+          <div class="demo-notif" id="demoNotif" role="status">
+            <strong>QuotaBar: Low Quota</strong>
+            <span>Antigravity — Gemini · 5-Hour: 14% left</span>
+          </div>
+
           <div class="demo-panel" aria-label="Interactive QuotaBar preview">
             <div class="dp-head">
               <strong>QuotaBar</strong>
-              <span>17:20</span>
+              <span class="dp-mac-time">17:20</span>
+              <span class="dp-win-actions" aria-hidden="true">
+                <span class="dp-win-btn">↻</span>
+                <span class="dp-win-btn">Settings</span>
+              </span>
             </div>
 
             <div class="dp-group">Antigravity</div>
@@ -1147,16 +1275,38 @@
               <div class="dp-track"><div class="dp-fill" style="width:84%;"></div></div>
               <div class="dp-sub">$3.10 spent</div>
             </div>
+
+            <div class="dp-win-foot" aria-hidden="true">
+              <span>v1.1.0 · DPAPI encrypted</span>
+              <span class="dp-win-btn">Quit</span>
+            </div>
           </div>
 
-          <div class="demo-notif" id="demoNotif" role="status">
-            <strong>QuotaBar: Low Quota</strong>
-            <span>Antigravity — Gemini · 5-Hour: 14% left</span>
+          <div class="win-taskbar win-only" id="winTaskbar" aria-label="Simulated Windows 11 taskbar">
+            <div class="win-tb-left">
+              <span style="display:inline-block;width:11px;height:11px;border-radius:2px;background:linear-gradient(135deg,#38bdf8,#2563eb);" aria-hidden="true"></span>
+              <span>Win 11</span>
+            </div>
+            <div class="win-tb-right">
+              <span aria-hidden="true">^</span>
+              <span class="win-tray-gauge" id="winTrayGauge" title="QuotaBar tray icon">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 16.5A8 8 0 1 1 19 16.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                  <path id="winNeedle" d="M12 14L16 9.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span aria-hidden="true">ENG</span>
+              <div class="win-clock"><strong>17:20</strong><span>12/28/2026</span></div>
+            </div>
           </div>
         </div>
 
         <div class="demo-controls" aria-label="Interactive preview controls">
-          <div class="seg" role="group" aria-label="Menu bar display mode">
+          <div class="seg" id="osSeg" role="group" aria-label="Preview platform">
+            <button type="button" data-os="mac" class="active">macOS</button>
+            <button type="button" data-os="win">Windows</button>
+          </div>
+          <div class="seg" id="modeSeg" role="group" aria-label="Menu bar display mode">
             <button type="button" data-mode="icon" class="active">Icon</button>
             <button type="button" data-mode="both">Icon + %</button>
             <button type="button" data-mode="pct">%</button>
@@ -1181,6 +1331,7 @@
 
       <div class="tabs-bar" role="tablist" aria-label="QuotaBar features">
         <button class="tab-btn" role="tab" id="tab-modes" aria-selected="true" aria-controls="panel-modes" tabindex="0">Menu Bar Modes</button>
+        <button class="tab-btn" role="tab" id="tab-windows" aria-selected="false" aria-controls="panel-windows" tabindex="-1">Windows Tray</button>
         <button class="tab-btn" role="tab" id="tab-alerts" aria-selected="false" aria-controls="panel-alerts" tabindex="-1">Low-Quota Alerts</button>
         <button class="tab-btn" role="tab" id="tab-security" aria-selected="false" aria-controls="panel-security" tabindex="-1">Keychain Security</button>
         <button class="tab-btn" role="tab" id="tab-background" aria-selected="false" aria-controls="panel-background" tabindex="-1">Background &amp; Startup</button>
@@ -1295,6 +1446,37 @@
             <div class="kv-row"><span>Refresh presets</span><code>1m · 5m · 15m · Off</code></div>
             <div class="kv-row"><span>Stale threshold on open</span><code>30 seconds</code></div>
             <div class="kv-row"><span>Target arch</span><code>arm64 · macOS 13+</code></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" role="tabpanel" id="panel-windows" aria-labelledby="tab-windows" hidden>
+        <div class="tab-copy">
+          <h3>Native Windows 11 &amp; 10 system tray app</h3>
+          <p>Built on <strong>.NET 8 WinForms</strong> as a single portable executable—no Electron, no browser window, and no separate runtime installer. Left-click the color-coded gauge icon to pop the panel right above the taskbar.</p>
+          <ul class="check-list">
+            <li><span class="check-dot">→</span><span>Anchors cleanly above the taskbar using <code>WorkingArea</code>; closes on outside click or <code>Esc</code>.</span></li>
+            <li><span class="check-dot">→</span><span>Light and Dark themes sync automatically to <code>AppsUseLightTheme</code> in Windows Settings.</span></li>
+            <li><span class="check-dot">→</span><span>API keys are encrypted per-user with Windows <strong>DPAPI</strong> (<code>ProtectedData</code>).</span></li>
+            <li><span class="check-dot">→</span><span>Low-quota tray balloon alerts (&lt;20%) and optional startup toggle via <code>HKCU\...\Run</code>.</span></li>
+          </ul>
+        </div>
+        <div class="spec-card">
+          <div class="spec-card-title">Windows tray preview &amp; layout</div>
+          <div class="win-mini-bar" aria-label="Mini Windows tray strip">
+            <span>Taskbar · Bottom-right</span>
+            <span class="win-mini-tray">
+              <span>^</span>
+              <span class="win-mini-pill">◔ QuotaBar</span>
+              <span>17:20</span>
+            </span>
+          </div>
+          <div class="kv-list">
+            <div class="kv-row"><span>Runtime</span><code>.NET 8 WinForms (self-contained)</code></div>
+            <div class="kv-row"><span>Secrets file</span><code>%LOCALAPPDATA%\QuotaBar\secrets.dat</code></div>
+            <div class="kv-row"><span>Encryption</span><code>Windows DPAPI (CurrentUser)</code></div>
+            <div class="kv-row"><span>Startup key</span><code>HKCU\...\CurrentVersion\Run</code></div>
+            <div class="kv-row"><span>Package</span><code>win-x64 single-file .exe</code></div>
           </div>
         </div>
       </div>
@@ -1591,6 +1773,9 @@ brew uninstall --cask quotabar</pre>
     const mbPct = document.getElementById("mbPct");
     const mbItem = document.getElementById("mbItem");
     const mbNeedle = document.getElementById("mbNeedle");
+    const winTrayGauge = document.getElementById("winTrayGauge");
+    const winNeedle = document.getElementById("winNeedle");
+    const modeSeg = document.getElementById("modeSeg");
     const g5Val = document.getElementById("g5Val");
     const g5Bar = document.getElementById("g5Bar");
     const g5Sub = document.getElementById("g5Sub");
@@ -1603,9 +1788,19 @@ brew uninstall --cask quotabar</pre>
       themeBtn.textContent = "Dark";
     }
 
-    document.querySelectorAll(".seg button").forEach((btn) => {
+    document.querySelectorAll("#osSeg button").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".seg button").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll("#osSeg button").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const os = btn.dataset.os;
+        stage.dataset.os = os;
+        modeSeg.style.display = os === "win" ? "none" : "inline-flex";
+      });
+    });
+
+    document.querySelectorAll("#modeSeg button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#modeSeg button").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         const mode = btn.dataset.mode;
         if (mode === "icon") {
@@ -1638,8 +1833,11 @@ brew uninstall --cask quotabar</pre>
       g5Bar.classList.toggle("low", isLow);
       g5Val.classList.toggle("low", isLow);
       mbItem.classList.toggle("low", isLow);
+      winTrayGauge.classList.toggle("low", isLow);
       g5Sub.textContent = isLow ? "resets in 42m" : "resets in 4h 26m";
-      mbNeedle.setAttribute("d", isLow ? "M12 14L7.2 10.6" : "M12 14L16 9.5");
+      const needlePath = isLow ? "M12 14L7.2 10.6" : "M12 14L16 9.5";
+      mbNeedle.setAttribute("d", needlePath);
+      winNeedle.setAttribute("d", needlePath);
       demoNotif.classList.toggle("show", isLow);
     });
 
