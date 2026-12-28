@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QuotaBar — AI Quotas & API Spend in Your macOS Menu Bar</title>
+  <meta name="description" content="Ultra-slim native Swift menu bar widget for macOS to track Antigravity, OpenRouter, OpenAI, Anthropic, and DeepSeek quotas & spend. Install with Homebrew." />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #fff9f6;
+      --bg-soft: #f5ebe4;
+      --card: #ffffff;
+      --border: #e7dad0;
+      --text: #11111b;
+      --muted: #5c5f77;
+      --accent: #d97757;
+      --accent-dark: #b95236;
+      --accent-soft: rgba(217, 119, 87, 0.13);
+      --green: #16a34a;
+      --orange: #ea580c;
+      --red: #dc2626;
+      --shadow: 0 22px 54px rgba(17, 17, 27, 0.09);
+      --shadow-sm: 0 8px 24px rgba(17, 17, 27, 0.05);
+      --radius: 20px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #181825;
+        --bg-soft: #212132;
+        --card: #242438;
+        --border: #3a3c52;
+        --text: #cdd6f4;
+        --muted: #a6adc8;
+        --accent: #cba6f7;
+        --accent-dark: #b48ef0;
+        --accent-soft: rgba(203, 166, 247, 0.14);
+        --green: #4ade80;
+        --orange: #fb923c;
+        --red: #f87171;
+        --shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+        --shadow-sm: 0 10px 28px rgba(0, 0, 0, 0.28);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
+      background:
+        radial-gradient(900px 500px at 14% -4%, var(--accent-soft), transparent 64%),
+        radial-gradient(760px 440px at 88% 6%, var(--accent-soft), transparent 62%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 0;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #313244, #191925);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 14px; font-weight: 500; }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover { color: var(--text); }
+    @media (max-width: 660px) { .nav-links a:not(.btn) { display: none; } }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 13px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 10px 24px var(--accent-soft); }
+    @media (prefers-color-scheme: dark) { .btn-primary { color: #11111b; } }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-ghost { background: var(--card); color: var(--text); border-color: var(--border); }
+    .btn-ghost:hover { border-color: var(--accent); }
+
+    /* Hero */
+    .hero {
+      padding: 52px 0 60px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.9fr);
+      gap: 44px;
+      align-items: center;
+    }
+    @media (max-width: 880px) { .hero { grid-template-columns: 1fr; padding: 30px 0 44px; } }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    @media (prefers-color-scheme: dark) { .pill { color: var(--accent); } }
+    .pill-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(36px, 5vw, 54px);
+      line-height: 1.07;
+      letter-spacing: -0.035em;
+      font-weight: 800;
+    }
+    .hero p.lead {
+      margin: 0 0 24px;
+      font-size: 17.5px;
+      color: var(--muted);
+      max-width: 520px;
+    }
+
+    .brew-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 10px 10px 16px;
+      max-width: 460px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+    .brew-box code {
+      flex: 1;
+      min-width: 0;
+      font-family: ui-monospace, "JetBrainsMono Nerd Font", SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      white-space: nowrap;
+      overflow-x: auto;
+    }
+    .copy-btn {
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .copy-btn:hover { border-color: var(--accent); }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .hero-meta { margin-top: 14px; font-size: 12.5px; color: var(--muted); }
+
+    /* Menu bar + Popover Mockup */
+    .stage {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+    @media (max-width: 880px) { .stage { align-items: center; } }
+
+    .fake-menubar {
+      width: 100%;
+      max-width: 340px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 7px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--muted);
+      box-shadow: var(--shadow-sm);
+    }
+    .mb-active {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      color: var(--text);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .popover-mock {
+      width: 100%;
+      max-width: 310px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .pm-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .pm-head strong { font-size: 14px; }
+    .pm-head span { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .pm-group { font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 10px 0 6px; }
+    .pm-group:first-of-type { margin-top: 0; }
+    .pm-row { margin-bottom: 9px; }
+    .pm-row-top { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+    .pm-bar { height: 5px; border-radius: 99px; background: color-mix(in srgb, var(--text) 10%, transparent); overflow: hidden; }
+    .pm-fill { height: 100%; border-radius: 99px; }
+    .pm-sub { text-align: right; font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+
+    /* Sections */
+    section { padding: 46px 0; }
+    .sec-head { text-align: center; max-width: 620px; margin: 0 auto 32px; }
+    .sec-head h2 { margin: 0 0 10px; font-size: clamp(26px, 3.6vw, 36px); letter-spacing: -0.025em; font-weight: 800; }
+    .sec-head p { margin: 0; color: var(--muted); font-size: 16px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    @media (max-width: 840px) { .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .grid-3 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-icon { font-size: 22px; margin-bottom: 10px; display: inline-block; }
+    .card h3 { margin: 0 0 6px; font-size: 16.5px; }
+    .card p { margin: 0; font-size: 14px; color: var(--muted); }
+
+    .providers {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 860px) { .providers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 500px) { .providers { grid-template-columns: 1fr; } }
+    .prov {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .prov strong { display: block; font-size: 14.5px; margin-bottom: 4px; }
+    .prov span { font-size: 12px; color: var(--muted); }
+
+    .privacy-banner {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .privacy-banner h3 { margin: 0 0 6px; font-size: 20px; }
+    .privacy-banner p { margin: 0; color: var(--muted); font-size: 14.5px; max-width: 600px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .cta {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 44px 28px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .cta h2 { margin: 0 0 12px; font-size: clamp(28px, 4vw, 38px); letter-spacing: -0.03em; }
+    .cta p { margin: 0 auto 24px; max-width: 540px; color: var(--muted); font-size: 16px; }
+
+    details.note {
+      max-width: 580px;
+      margin: 22px auto 0;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 13px;
+    }
+    details.note summary { cursor: pointer; font-weight: 700; }
+    details.note pre {
+      margin: 8px 0 0;
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      overflow-x: auto;
+    }
+
+    footer { padding: 30px 0 46px; text-align: center; font-size: 12.5px; color: var(--muted); }
+    footer a { color: var(--text); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a class="brand" href="#">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M5 16.5A8 8 0 1 1 19 16.5" stroke="rgba(255,255,255,0.22)" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M5 16.5A8 8 0 0 1 16.8 6.9" stroke="#34d399" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M12 14L16.2 9.8" stroke="#fffaf7" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="12" cy="14" r="1.8" fill="#fffaf7"/>
+          </svg>
+        </span>
+        <span>QuotaBar</span>
+      </a>
+      <div class="nav-links">
+        <a href="#providers">Providers</a>
+        <a href="#features">Features</a>
+        <a href="https://github.com/Andl4l/quotabar" target="_blank" rel="noreferrer">GitHub</a>
+        <a class="btn btn-primary" style="padding:9px 16px;font-size:13.5px;" href="#install">Install</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div>
+        <div class="pill"><span class="pill-dot"></span><span>v1.0.0 · Open Source · Native Swift</span></div>
+        <h1>All your AI quotas in one tiny menu bar icon.</h1>
+        <p class="lead">
+          Zero Electron. Zero Dock clutter. Click a whisper-thin gauge in your macOS menu bar to inspect remaining limits, reset timers, and monthly API spend across Antigravity, OpenRouter, OpenAI, Anthropic, and DeepSeek.
+        </p>
+
+        <div class="brew-box">
+          <code id="brewCmd">brew install --cask Andl4l/tap/quotabar</code>
+          <button class="copy-btn" type="button" id="copyBtn">Copy</button>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/Andl4l/quotabar/releases/download/v1.0.0/QuotaBar-1.0.0-arm64.dmg">
+            <span>⬇</span> Download .dmg
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/Andl4l/quotabar" target="_blank" rel="noreferrer">
+            View on GitHub
+          </a>
+        </div>
+        <div class="hero-meta">macOS 13+ · Apple Silicon · MIT License · Zero telemetry</div>
+      </div>
+
+      <div class="stage" aria-label="QuotaBar preview">
+        <div class="fake-menubar">
+          <span>53°C</span>
+          <span>80%</span>
+          <span class="mb-active">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+              <path d="M5 16.5A8 8 0 1 1 19 16.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M12 14L15.8 9.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            71%
+          </span>
+          <span>Mon 17:20</span>
+        </div>
+
+        <div class="popover-mock">
+          <div class="pm-head">
+            <strong>QuotaBar</strong>
+            <span>17:20</span>
+          </div>
+
+          <div class="pm-group">Antigravity</div>
+          <div class="pm-row">
+            <div class="pm-row-top"><span>Gemini · 5-Hour</span><span>71%</span></div>
+            <div class="pm-bar"><div class="pm-fill" style="width:71%;background:var(--green);"></div></div>
+            <div class="pm-sub">resets in 4h 26m</div>
+          </div>
+          <div class="pm-row">
+            <div class="pm-row-top"><span>Gemini · Weekly</span><span>88%</span></div>
+            <div class="pm-bar"><div class="pm-fill" style="width:88%;background:var(--green);"></div></div>
+            <div class="pm-sub">resets in 5d 21h</div>
+          </div>
+
+          <div class="pm-group">OpenRouter</div>
+          <div class="pm-row">
+            <div class="pm-row-top"><span>Credit Remaining</span><span>$15.80 / $20.00</span></div>
+            <div class="pm-bar"><div class="pm-fill" style="width:79%;background:var(--green);"></div></div>
+            <div class="pm-sub">used $4.20</div>
+          </div>
+
+          <div class="pm-group">Anthropic API</div>
+          <div class="pm-row" style="margin-bottom:0;">
+            <div class="pm-row-top"><span>Month Budget Left</span><span>$16.90 / $20.00</span></div>
+            <div class="pm-bar"><div class="pm-fill" style="width:84%;background:var(--green);"></div></div>
+            <div class="pm-sub">$3.10 spent</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="providers">
+      <div class="sec-head">
+        <h2>One widget, five AI ecosystems</h2>
+        <p>Antigravity works out of the box via the official <code>agy</code> CLI. Add optional API keys only for the providers you use.</p>
+      </div>
+      <div class="providers">
+        <div class="prov"><strong>Antigravity</strong><span>5h &amp; weekly quotas</span></div>
+        <div class="prov"><strong>OpenRouter</strong><span>Remaining credit</span></div>
+        <div class="prov"><strong>OpenAI API</strong><span>MTD org spend</span></div>
+        <div class="prov"><strong>Anthropic API</strong><span>MTD cost report</span></div>
+        <div class="prov"><strong>DeepSeek</strong><span>Live balance</span></div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="sec-head">
+        <h2>Built to stay out of your way</h2>
+        <p>Written from scratch in Swift (AppKit + SwiftUI) — tiny footprint, crisp frosted glass, and zero bloat.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="card-icon">🪶</span>
+          <h3>Featherweight Native</h3>
+          <p>Runs purely in the menu bar (<code>LSUIElement</code>) with no Dock icon, negligible RAM, and instant open.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🎚️</span>
+          <h3>3 Menu Bar Modes</h3>
+          <p>Switch cleanly between <strong>Icon</strong>, <strong>Icon + %</strong>, or <strong>%</strong> only with monospaced tabular digits.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🔔</span>
+          <h3>Low-Quota Alerts</h3>
+          <p>Get a single native macOS notification whenever any tracked quota drops below 20%.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🔐</span>
+          <h3>macOS Keychain</h3>
+          <p>All API keys are encrypted in your local Keychain — never saved to plaintext JSON or sent anywhere else.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">⏱️</span>
+          <h3>Smart Auto-Refresh</h3>
+          <p>Pick <code>1m</code>, <code>5m</code>, <code>15m</code>, or manual polling — plus automatic refresh when opening stale data.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🌗</span>
+          <h3>Light &amp; Dark Mode</h3>
+          <p>Floats cleanly 6px below the menu bar with native translucent material that adapts to macOS appearance.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="privacy-banner">
+        <div>
+          <h3>Private by design. Open source forever.</h3>
+          <p>QuotaBar talks only to the official provider endpoints you configure (and the local <code>agy</code> CLI). Zero analytics, zero backend servers, MIT licensed.</p>
+        </div>
+        <div class="chips">
+          <span class="chip">MIT License</span>
+          <span class="chip">No Telemetry</span>
+          <span class="chip">Keychain Encrypted</span>
+          <span class="chip">No Electron</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="cta">
+        <h2>Install QuotaBar in seconds</h2>
+        <p>Use Homebrew for easy updates or download the standalone Apple Silicon disk image directly from GitHub Releases.</p>
+        <div class="hero-actions" style="justify-content:center;">
+          <a class="btn btn-primary" href="https://github.com/Andl4l/quotabar/releases/download/v1.0.0/QuotaBar-1.0.0-arm64.dmg">
+            <span>⬇</span> Download QuotaBar-1.0.0-arm64.dmg
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/Andl4l/quotabar" target="_blank" rel="noreferrer">
+            ★ Star on GitHub
+          </a>
+        </div>
+        <details class="note">
+          <summary>First launch on macOS (ad-hoc signed build)</summary>
+          <p style="margin:8px 0 0;color:var(--muted);">
+            Because QuotaBar is free open-source software without a paid Apple Developer ID, right-click the app → <strong>Open</strong> on first launch, or run:
+          </p>
+          <pre>xattr -cr /Applications/QuotaBar.app</pre>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      Built by <a href="https://github.com/Andl4l" target="_blank" rel="noreferrer">Andl4l</a> ·
+      <a href="https://github.com/Andl4l/quotabar" target="_blank" rel="noreferrer">Source Code</a> ·
+      <a href="https://github.com/Andl4l/homebrew-tap" target="_blank" rel="noreferrer">Homebrew Tap</a> ·
+      MIT License
+    </footer>
+  </div>
+
+  <script>
+    const copyBtn = document.getElementById("copyBtn");
+    const brewCmd = document.getElementById("brewCmd").textContent;
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(brewCmd);
+        copyBtn.textContent = "Copied!";
+        setTimeout(() => copyBtn.textContent = "Copy", 1600);
+      } catch {
+        copyBtn.textContent = "Select text";
+      }
+    });
+  </script>
+</body>
+</html>
