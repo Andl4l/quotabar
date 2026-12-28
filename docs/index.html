@@ -6,6 +6,11 @@
   <title>QuotaBar — AI Quotas &amp; API Spend in Your Menu Bar &amp; System Tray</title>
   <meta name="description" content="Lightweight native menu bar (macOS Apple Silicon & Intel) and system tray (Windows 10/11) utility to monitor Antigravity, OpenRouter, OpenAI, Anthropic, and DeepSeek quotas and API spend." />
   <link rel="canonical" href="https://andl4l.github.io/quotabar/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b0c10" media="(prefers-color-scheme: dark)" />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="QuotaBar — AI Quotas &amp; API Spend on macOS &amp; Windows" />
@@ -1185,6 +1190,59 @@
     }
     footer a:hover { color: var(--text); }
     .foot-links { display: flex; flex-wrap: wrap; gap: 18px; }
+
+    /* Mobile optimization & safe overflow handling */
+    html, body { overflow-x: clip; }
+    .table-wrap { -webkit-overflow-scrolling: touch; }
+    .tabs-bar {
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .tabs-bar::-webkit-scrollbar { display: none; }
+
+    @media (max-width: 600px) {
+      .wrap { padding: 0 16px; }
+      nav { height: 58px; gap: 10px; }
+      .nav-right { gap: 10px; font-size: 13px; }
+      .nav-right a { min-height: 36px; display: inline-flex; align-items: center; }
+      .lang-select { min-height: 34px; padding: 4px 8px; }
+
+      .hero { padding: 28px 0 32px; gap: 28px; }
+      h1 { font-size: clamp(27px, 7.6vw, 34px); line-height: 1.12; margin-bottom: 14px; }
+      .lead { font-size: 15px; margin-bottom: 22px; }
+      .install-row { max-width: 100%; }
+      .install-row code { font-size: 12px; }
+      .copy-btn { min-height: 36px; padding: 7px 12px; }
+      .cta-row { flex-direction: column; align-items: stretch; gap: 9px; }
+      .cta-row .btn { justify-content: center; width: 100%; min-height: 44px; }
+
+      .demo-panel, .demo-notif { width: 100%; }
+      .demo-controls { justify-content: flex-start; gap: 8px; }
+      .seg button, .toggle-chip { min-height: 36px; padding: 6px 11px; font-size: 12px; }
+
+      .specs .spec { padding: 14px 12px; }
+      .specs .spec:last-child { grid-column: 1 / -1; }
+
+      section { padding: 42px 0; }
+      h2 { font-size: 21px; }
+      .sec-lead { font-size: 14px; margin-bottom: 22px; }
+      .tab-btn { min-height: 42px; padding: 9px 12px; font-size: 13px; }
+      .spec-card, .step-card, .review-card, .changelog-card { padding: 15px; }
+      .thresh-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+      .thresh-item { padding: 7px 6px; font-size: 11px; }
+      .kv-row { flex-direction: column; gap: 2px; }
+      .kv-row code { text-align: left; word-break: break-word; }
+
+      th, td { padding: 10px 12px; font-size: 12.5px; }
+      td.mono { white-space: normal; word-break: break-word; font-size: 11.5px; }
+
+      details.faq-item summary { min-height: 48px; padding: 14px 16px; font-size: 14px; }
+      .faq-body { padding: 12px 16px 16px; font-size: 13.5px; }
+      details.gk { max-width: 100%; }
+
+      footer { flex-direction: column; align-items: flex-start; gap: 10px; padding: 24px 0 36px; }
+      .foot-links { gap: 14px; }
+    }
   </style>
 </head>
 <body>
