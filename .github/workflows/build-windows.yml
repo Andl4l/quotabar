@@ -1,0 +1,53 @@
+name: Build Windows Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "GitHub release tag to upload the Windows binary to"
+        required: false
+        default: "v1.1.0"
+  push:
+    paths:
+      - "windows/**"
+      - ".github/workflows/build-windows.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build-win-x64:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Publish single-file win-x64 executable
+        run: |
+          dotnet publish windows/QuotaBar.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o dist
+          Copy-Item dist/QuotaBar.exe dist/QuotaBar-1.1.0-win-x64.exe
+          Get-FileHash dist/QuotaBar-1.1.0-win-x64.exe -Algorithm SHA256
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: QuotaBar-1.1.0-win-x64
+          path: dist/QuotaBar-1.1.0-win-x64.exe
+
+      - name: Attach to GitHub Release (if tag exists)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.event.inputs.release_tag || 'v1.1.0' }}
+        shell: pwsh
+        run: |
+          gh release view $env:TAG 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $env:TAG dist/QuotaBar-1.1.0-win-x64.exe --clobber
+          } else {
+            Write-Host "Release $env:TAG does not exist yet; artifact saved only."
+          }

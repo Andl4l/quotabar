@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>QuotaBar — AI Quotas &amp; API Spend in Your macOS Menu Bar</title>
-  <meta name="description" content="An 813 KB native Swift macOS menu bar utility to monitor Antigravity, OpenRouter, OpenAI, Anthropic, and DeepSeek quotas and monthly API spend. Keys stay in macOS Keychain." />
+  <title>QuotaBar — AI Quotas &amp; API Spend in Your Menu Bar &amp; System Tray</title>
+  <meta name="description" content="Lightweight native menu bar (macOS Apple Silicon & Intel) and system tray (Windows 10/11) utility to monitor Antigravity, OpenRouter, OpenAI, Anthropic, and DeepSeek quotas and API spend." />
   <link rel="canonical" href="https://andl4l.github.io/quotabar/" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="QuotaBar — AI Quotas &amp; API Spend in Your macOS Menu Bar" />
-  <meta property="og:description" content="813 KB native Swift menu bar utility for Antigravity, OpenRouter, OpenAI, Anthropic, and DeepSeek. Zero telemetry, Keychain encrypted, MIT licensed." />
+  <meta property="og:title" content="QuotaBar — AI Quotas &amp; API Spend on macOS &amp; Windows" />
+  <meta property="og:description" content="Native Swift (Apple Silicon & Intel) and .NET 8 (Windows 10/11) tracker for Antigravity, OpenRouter, OpenAI, Anthropic, and DeepSeek. Zero telemetry, Keychain/DPAPI encrypted, MIT licensed." />
   <meta property="og:url" content="https://andl4l.github.io/quotabar/" />
   <meta property="og:image" content="https://andl4l.github.io/quotabar/og-card.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="QuotaBar — AI Quotas &amp; API Spend in Your macOS Menu Bar" />
-  <meta name="twitter:description" content="813 KB native Swift menu bar utility for macOS. Install via Homebrew." />
+  <meta name="twitter:title" content="QuotaBar — AI Quotas &amp; API Spend on macOS &amp; Windows" />
+  <meta name="twitter:description" content="Native menu bar & system tray tracker for macOS (Apple Silicon & Intel) and Windows 10/11." />
   <meta name="twitter:image" content="https://andl4l.github.io/quotabar/og-card.png" />
 
   <script type="application/ld+json">
@@ -25,11 +25,11 @@
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
       "name": "QuotaBar",
-      "operatingSystem": "macOS 13+",
+      "operatingSystem": "macOS 13+ (Apple Silicon & Intel), Windows 10/11",
       "applicationCategory": "DeveloperApplication",
-      "softwareVersion": "1.0.0",
+      "softwareVersion": "1.1.0",
       "url": "https://andl4l.github.io/quotabar/",
-      "downloadUrl": "https://github.com/Andl4l/quotabar/releases/download/v1.0.0/QuotaBar-1.0.0-arm64.dmg",
+      "downloadUrl": "https://github.com/Andl4l/quotabar/releases/download/v1.1.0/QuotaBar-1.1.0-arm64.dmg",
       "license": "https://opensource.org/licenses/MIT",
       "offers": {
         "@type": "Offer",
@@ -918,6 +918,49 @@
       color: var(--text);
     }
 
+    /* Platform download cards */
+    .dl-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 640px) {
+      .dl-grid { grid-template-columns: 1fr; }
+    }
+    .dl-card {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+    .dl-card:hover {
+      background: var(--surface-alt);
+      border-color: var(--text);
+    }
+    .dl-card strong {
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .dl-card span {
+      font-size: 12px;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+    .dl-card em {
+      font-style: normal;
+      font-size: 11.5px;
+      color: var(--ok);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
     /* Install & Changelog Split */
     .install-grid {
       display: grid;
@@ -1039,10 +1082,10 @@
 
     <header class="hero">
       <div>
-        <div class="eyebrow">v1.0.0 · macOS 13+ · Apple Silicon</div>
-        <h1>AI quotas and API spend in your macOS menu bar.</h1>
+        <div class="eyebrow">v1.1.0 · macOS 13+ (Apple Silicon &amp; Intel) · Windows 10/11</div>
+        <h1>AI quotas and API spend in your menu bar and tray.</h1>
         <p class="lead">
-          QuotaBar is an 813 KB native Swift utility that tracks remaining limits, reset timers, and monthly API spend across Antigravity, OpenRouter, OpenAI, Anthropic, and DeepSeek.
+          A lightweight native utility in Swift (macOS) and .NET 8 (Windows) that tracks remaining limits, reset timers, and monthly API spend across Antigravity, OpenRouter, OpenAI, Anthropic, and DeepSeek.
         </p>
 
         <div class="install-row">
@@ -1051,10 +1094,11 @@
         </div>
 
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://github.com/Andl4l/quotabar/releases/download/v1.0.0/QuotaBar-1.0.0-arm64.dmg">Download .dmg (813 KB)</a>
-          <a class="btn btn-secondary" href="https://github.com/Andl4l/quotabar" target="_blank" rel="noreferrer">Source Code</a>
+          <a class="btn btn-primary" href="https://github.com/Andl4l/quotabar/releases/download/v1.1.0/QuotaBar-1.1.0-arm64.dmg">macOS Apple Silicon (.dmg)</a>
+          <a class="btn btn-secondary" href="https://github.com/Andl4l/quotabar/releases/download/v1.1.0/QuotaBar-1.1.0-x86_64.dmg">macOS Intel (.dmg)</a>
+          <a class="btn btn-secondary" href="https://github.com/Andl4l/quotabar/releases/download/v1.1.0/QuotaBar-1.1.0-win-x64.exe">Windows 10/11 (.exe)</a>
         </div>
-        <div class="meta-line">MIT License · Zero telemetry · API keys stored in macOS Keychain</div>
+        <div class="meta-line">MIT License · Zero telemetry · Keys stored in macOS Keychain / Windows DPAPI</div>
       </div>
 
       <div class="demo-wrap">
@@ -1124,10 +1168,10 @@
     </header>
 
     <div class="specs">
-      <div class="spec"><strong>813 KB .dmg</strong><span>Full signed bundle</span></div>
-      <div class="spec"><strong>Pure Swift</strong><span>AppKit + SwiftUI</span></div>
-      <div class="spec"><strong>0 dependencies</strong><span>No Electron or Node</span></div>
-      <div class="spec"><strong>Keychain</strong><span>Encrypted locally</span></div>
+      <div class="spec"><strong>macOS + Windows</strong><span>arm64, x86_64 &amp; win-x64</span></div>
+      <div class="spec"><strong>Swift &amp; .NET 8</strong><span>Native menu bar &amp; tray</span></div>
+      <div class="spec"><strong>Keychain + DPAPI</strong><span>Encrypted locally</span></div>
+      <div class="spec"><strong>0 telemetry</strong><span>Direct API calls only</span></div>
       <div class="spec"><strong>MIT License</strong><span>Free &amp; auditable</span></div>
     </div>
 
@@ -1449,8 +1493,8 @@
         </details>
 
         <details class="faq-item" name="faq">
-          <summary>Does it run on Intel Macs or can I build from source?</summary>
-          <div class="faq-body">The prebuilt release targets Apple Silicon (<code>arm64</code>) on macOS 13+. On Intel Macs—or if you prefer building your own binary—clone the repo and run the included Swift build script with Xcode Command Line Tools installed.</div>
+          <summary>Does it run on Intel Macs and Windows?</summary>
+          <div class="faq-body">Yes. Starting with <code>v1.1.0</code>, prebuilt binaries ship for <strong>macOS Apple Silicon (<code>arm64</code>)</strong>, <strong>macOS Intel (<code>x86_64</code>)</strong>, and <strong>Windows 10/11 (<code>win-x64</code>)</strong>. On macOS, Homebrew automatically picks the right build for your CPU. On Windows, QuotaBar runs as a standalone single-file system tray app with DPAPI-encrypted key storage (no separate .NET runtime needed).</div>
         </details>
 
         <details class="faq-item" name="faq">
@@ -1472,37 +1516,56 @@ brew uninstall --cask quotabar</pre>
 
     <section id="install">
       <h2>Install</h2>
-      <p class="sec-lead">Install with Homebrew for simple upgrades, or grab the standalone Apple Silicon disk image.</p>
+      <p class="sec-lead">Pick your platform below. Homebrew automatically installs the Apple Silicon or Intel build on macOS; Windows ships as a portable single-file <code>.exe</code>.</p>
 
       <div class="install-grid">
         <div>
+          <div class="dl-grid">
+            <a class="dl-card" href="https://github.com/Andl4l/quotabar/releases/download/v1.1.0/QuotaBar-1.1.0-arm64.dmg">
+              <strong>macOS Apple Silicon</strong>
+              <span>M1 / M2 / M3 / M4</span>
+              <em>Download .dmg →</em>
+            </a>
+            <a class="dl-card" href="https://github.com/Andl4l/quotabar/releases/download/v1.1.0/QuotaBar-1.1.0-x86_64.dmg">
+              <strong>macOS Intel</strong>
+              <span>x86_64 · macOS 13+</span>
+              <em>Download .dmg →</em>
+            </a>
+            <a class="dl-card" href="https://github.com/Andl4l/quotabar/releases/download/v1.1.0/QuotaBar-1.1.0-win-x64.exe">
+              <strong>Windows 10 / 11</strong>
+              <span>win-x64 · standalone</span>
+              <em>Download .exe →</em>
+            </a>
+          </div>
+
           <div class="install-row">
             <code>brew install --cask Andl4l/tap/quotabar</code>
             <button class="copy-btn" type="button" data-copy="brew install --cask Andl4l/tap/quotabar">Copy</button>
           </div>
           <div class="cta-row">
-            <a class="btn btn-primary" href="https://github.com/Andl4l/quotabar/releases/download/v1.0.0/QuotaBar-1.0.0-arm64.dmg">Download QuotaBar-1.0.0-arm64.dmg</a>
-            <a class="btn btn-secondary" href="https://github.com/Andl4l/quotabar/releases/latest" target="_blank" rel="noreferrer">Release notes</a>
+            <a class="btn btn-secondary" href="https://github.com/Andl4l/quotabar/releases/latest" target="_blank" rel="noreferrer">All release assets</a>
+            <a class="btn btn-secondary" href="https://github.com/Andl4l/quotabar" target="_blank" rel="noreferrer">Source Code</a>
           </div>
 
           <details class="gk">
-            <summary>First launch note (ad-hoc signed build)</summary>
-            <p>QuotaBar is signed locally without a paid Apple Developer ID. On first launch, right-click <code>QuotaBar.app</code> and choose <strong>Open</strong>, or clear the quarantine attribute in Terminal:</p>
+            <summary>First launch note (macOS Gatekeeper &amp; Windows SmartScreen)</summary>
+            <p><strong>macOS:</strong> QuotaBar is signed ad-hoc without a paid Apple Developer ID. Right-click <code>QuotaBar.app</code> and choose <strong>Open</strong>, or clear quarantine in Terminal:</p>
             <pre>xattr -cr /Applications/QuotaBar.app</pre>
+            <p style="margin-top:10px;"><strong>Windows:</strong> Because the standalone <code>.exe</code> is unsigned, SmartScreen may warn once. Click <strong>More info → Run anyway</strong>.</p>
           </details>
         </div>
 
         <aside class="changelog-card" aria-label="Release notes and roadmap">
-          <h3>v1.0.0 <span>Initial public release</span></h3>
+          <h3>v1.1.0 <span>Multi-platform release</span></h3>
           <ul class="cl-list">
-            <li>5 providers: Antigravity, OpenRouter, OpenAI, Anthropic, DeepSeek</li>
-            <li>Notch-safe floating <code>NSPanel</code> with Light/Dark auto theme</li>
-            <li>3 menu bar modes, configurable refresh (1m / 5m / 15m / Off)</li>
-            <li>macOS Keychain storage, &lt;20% alerts, LaunchAgent toggle</li>
-            <li>Homebrew Tap distribution (<code>Andl4l/tap/quotabar</code>)</li>
+            <li>Added native <strong>macOS Intel (<code>x86_64</code>)</strong> build &amp; Homebrew universal cask</li>
+            <li>Added standalone <strong>Windows 10/11 (<code>win-x64</code>)</strong> system tray app (.NET 8)</li>
+            <li>Windows DPAPI encryption for API keys + Light/Dark auto theme</li>
+            <li>All 5 providers: Antigravity, OpenRouter, OpenAI, Anthropic, DeepSeek</li>
+            <li>Low-quota alerts (&lt;20%), auto-refresh (1m / 5m / 15m / Off), startup toggle</li>
           </ul>
           <div class="cl-links">
-            <span>Next: more providers &amp; Intel build</span>
+            <span>Next: more providers &amp; Linux tray</span>
             <a href="https://github.com/Andl4l/quotabar/issues" target="_blank" rel="noreferrer">Suggest on GitHub Issues →</a>
           </div>
         </aside>
@@ -1510,7 +1573,7 @@ brew uninstall --cask quotabar</pre>
     </section>
 
     <footer>
-      <span>QuotaBar v1.0.0 · MIT License · By <a href="https://github.com/Andl4l" target="_blank" rel="noreferrer">Andl4l</a></span>
+      <span>QuotaBar v1.1.0 · MIT License · By <a href="https://github.com/Andl4l" target="_blank" rel="noreferrer">Andl4l</a></span>
       <div class="foot-links">
         <a href="#features">Features</a>
         <a href="#providers">Providers</a>

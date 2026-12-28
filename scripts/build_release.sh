@@ -3,12 +3,9 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
-VERSION="1.0.0"
+VERSION="1.1.0"
 APP_NAME="QuotaBar"
 BUILD_DIR="$PROJECT_DIR/build"
-APP_BUNDLE="$BUILD_DIR/${APP_NAME}.app"
-DMG_NAME="QuotaBar-${VERSION}-arm64.dmg"
-DMG_PATH="$BUILD_DIR/${DMG_NAME}"
 INSTALL_APP="/Applications/${APP_NAME}.app"
 TMP_DIR="$(mktemp -d)"
 
@@ -32,20 +29,29 @@ for sz in 16 32 128 256 512; do
 done
 iconutil -c icns "$ICONSET" -o "$TMP_DIR/AppIcon.icns"
 
-echo "==> Compiling Swift sources..."
-swiftc -O -target arm64-apple-macosx13.0 \
-  -framework Cocoa -framework SwiftUI -framework Security \
-  "$PROJECT_DIR"/Sources/*.swift \
-  -o "$TMP_DIR/QuotaBar"
+build_arch() {
+  local ARCH="$1"
+  local TARGET="${ARCH}-apple-macosx13.0"
+  local BIN_PATH="$TMP_DIR/QuotaBar-${ARCH}"
+  local WORK_DIR="$TMP_DIR/stage-${ARCH}"
+  local APP_BUNDLE="$WORK_DIR/${APP_NAME}.app"
+  local DMG_NAME="QuotaBar-${VERSION}-${ARCH}.dmg"
+  local DMG_PATH="$BUILD_DIR/${DMG_NAME}"
 
-echo "==> Assembling ${APP_BUNDLE}..."
-rm -rf "$APP_BUNDLE"
-mkdir -p "$APP_BUNDLE/Contents/MacOS" "$APP_BUNDLE/Contents/Resources"
-cp "$TMP_DIR/QuotaBar" "$APP_BUNDLE/Contents/MacOS/QuotaBar"
-chmod +x "$APP_BUNDLE/Contents/MacOS/QuotaBar"
-cp "$TMP_DIR/AppIcon.icns" "$APP_BUNDLE/Contents/Resources/AppIcon.icns"
+  echo "==> Compiling Swift sources for ${TARGET}..."
+  swiftc -O -target "$TARGET" \
+    -framework Cocoa -framework SwiftUI -framework Security \
+    "$PROJECT_DIR"/Sources/*.swift \
+    -o "$BIN_PATH"
 
-cat > "$APP_BUNDLE/Contents/Info.plist" <<PLIST
+  echo "==> Assembling ${APP_BUNDLE} (${ARCH})..."
+  rm -rf "$WORK_DIR"
+  mkdir -p "$APP_BUNDLE/Contents/MacOS" "$APP_BUNDLE/Contents/Resources"
+  cp "$BIN_PATH" "$APP_BUNDLE/Contents/MacOS/QuotaBar"
+  chmod +x "$APP_BUNDLE/Contents/MacOS/QuotaBar"
+  cp "$TMP_DIR/AppIcon.icns" "$APP_BUNDLE/Contents/Resources/AppIcon.icns"
+
+  cat > "$APP_BUNDLE/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
@@ -69,7 +75,7 @@ cat > "$APP_BUNDLE/Contents/Info.plist" <<PLIST
   <key>CFBundleShortVersionString</key>
   <string>${VERSION}</string>
   <key>CFBundleVersion</key>
-  <string>1</string>
+  <string>2</string>
   <key>LSMinimumSystemVersion</key>
   <string>13.0</string>
   <key>LSUIElement</key>
@@ -80,17 +86,17 @@ cat > "$APP_BUNDLE/Contents/Info.plist" <<PLIST
 </plist>
 PLIST
 
-echo "==> Ad-hoc signing ${APP_BUNDLE}..."
-codesign --force --deep --sign - "$APP_BUNDLE"
+  echo "==> Ad-hoc signing ${APP_BUNDLE} (${ARCH})..."
+  codesign --force --deep --sign - "$APP_BUNDLE"
 
-echo "==> Creating DMG ${DMG_PATH}..."
-STAGING="$TMP_DIR/dmg_staging"
-mkdir -p "$STAGING"
-cp -R "$APP_BUNDLE" "$STAGING/"
-ln -s /Applications "$STAGING/Applications"
-cat > "$STAGING/How to Install.txt" <<'TXT'
-QuotaBar v1.0.0 — macOS Menu Bar AI Quota Tracker
-=================================================
+  echo "==> Creating DMG ${DMG_PATH}..."
+  local STAGING="$TMP_DIR/dmg_${ARCH}"
+  mkdir -p "$STAGING"
+  cp -R "$APP_BUNDLE" "$STAGING/"
+  ln -s /Applications "$STAGING/Applications"
+  cat > "$STAGING/How to Install.txt" <<TXT
+QuotaBar v${VERSION} (${ARCH}) — macOS Menu Bar AI Quota Tracker
+================================================================
 
 1. Drag QuotaBar.app into the Applications folder.
 2. Launch QuotaBar from Applications or Spotlight.
@@ -101,7 +107,7 @@ If macOS says the app is from an unidentified developer:
   xattr -cr /Applications/QuotaBar.app
 
 Supported providers:
-- Antigravity (via official `agy` CLI)
+- Antigravity (via official \`agy\` CLI)
 - OpenRouter (API key stored in macOS Keychain)
 - OpenAI API (Admin key, monthly spend vs budget)
 - Anthropic API (Admin key, monthly spend vs budget)
@@ -111,23 +117,32 @@ Website: https://andl4l.github.io/quotabar/
 GitHub:  https://github.com/Andl4l/quotabar
 TXT
 
-rm -f "$DMG_PATH"
-hdiutil create \
-  -volname "QuotaBar" \
-  -srcfolder "$STAGING" \
-  -ov \
-  -format UDZO \
-  -imagekey zlib-level=9 \
-  "$DMG_PATH"
+  rm -f "$DMG_PATH"
+  hdiutil create \
+    -volname "QuotaBar" \
+    -srcfolder "$STAGING" \
+    -ov \
+    -format UDZO \
+    -imagekey zlib-level=9 \
+    "$DMG_PATH"
 
-echo "==> Installing to ${INSTALL_APP}..."
+  if [[ "$ARCH" == "arm64" ]]; then
+    rm -rf "$BUILD_DIR/${APP_NAME}.app"
+    cp -R "$APP_BUNDLE" "$BUILD_DIR/${APP_NAME}.app"
+  fi
+}
+
+build_arch "arm64"
+build_arch "x86_64"
+
+echo "==> Installing arm64 build to ${INSTALL_APP}..."
 pkill -TERM QuotaBar 2>/dev/null || true
 pkill -TERM AGYQuota 2>/dev/null || true
 rm -rf "/Applications/AGY Quota.app" "$HOME/Library/LaunchAgents/com.andreyromas.agyquotabar.plist"
 rm -rf "$INSTALL_APP"
-cp -R "$APP_BUNDLE" "$INSTALL_APP"
+cp -R "$BUILD_DIR/${APP_NAME}.app" "$INSTALL_APP"
 
 echo "==> SHA256:"
-shasum -a 256 "$DMG_PATH"
-ls -lh "$DMG_PATH"
+shasum -a 256 "$BUILD_DIR/QuotaBar-${VERSION}-arm64.dmg" "$BUILD_DIR/QuotaBar-${VERSION}-x86_64.dmg"
+ls -lh "$BUILD_DIR/QuotaBar-${VERSION}-arm64.dmg" "$BUILD_DIR/QuotaBar-${VERSION}-x86_64.dmg"
 echo "RELEASE_BUILD_OK"
