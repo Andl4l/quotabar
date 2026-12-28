@@ -157,6 +157,18 @@
       transition: color 0.12s ease;
     }
     .nav-right a:hover { color: var(--text); }
+    .lang-select {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 7px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .lang-select:hover { background: var(--surface-alt); }
     @media (max-width: 780px) {
       .nav-right a.hide-md { display: none; }
     }
@@ -1189,35 +1201,43 @@
         QuotaBar
       </a>
       <div class="nav-right">
-        <a class="hide-sm" href="#features">Features</a>
-        <a class="hide-sm" href="#providers">Providers</a>
-        <a class="hide-md" href="#how-it-works">How it works</a>
-        <a class="hide-md" href="#reviews">Reviews</a>
-        <a class="hide-sm" href="#faq">FAQ</a>
-        <a href="#install">Install</a>
+        <a class="hide-sm" href="#features" data-i18n="navFeatures">Features</a>
+        <a class="hide-sm" href="#providers" data-i18n="navProviders">Providers</a>
+        <a class="hide-md" href="#how-it-works" data-i18n="navHow">How it works</a>
+        <a class="hide-md" href="#reviews" data-i18n="navReviews">Reviews</a>
+        <a class="hide-sm" href="#faq" data-i18n="navFaq">FAQ</a>
+        <a href="#install" data-i18n="navInstall">Install</a>
         <a href="https://github.com/Andl4l/quotabar" target="_blank" rel="noreferrer">GitHub</a>
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="ru">RU</option>
+          <option value="de">DE</option>
+          <option value="es">ES</option>
+          <option value="fr">FR</option>
+          <option value="zh">ZH</option>
+        </select>
       </div>
     </nav>
 
     <header class="hero">
       <div>
-        <div class="eyebrow">v1.1.0 · macOS 13+ (Apple Silicon &amp; Intel) · Windows 10/11</div>
-        <h1>AI quotas and API spend in your menu bar and tray.</h1>
-        <p class="lead">
+        <div class="eyebrow" data-i18n="heroEyebrow">v1.1.0 · macOS 13+ (Apple Silicon &amp; Intel) · Windows 10/11</div>
+        <h1 data-i18n="heroTitle">AI quotas and API spend in your menu bar and tray.</h1>
+        <p class="lead" data-i18n="heroLead">
           A lightweight native utility in Swift (macOS) and .NET 8 (Windows) that tracks remaining limits, reset timers, and monthly API spend across Antigravity, OpenRouter, OpenAI, Anthropic, and DeepSeek.
         </p>
 
         <div class="install-row">
           <code id="brewCmd">brew install --cask Andl4l/tap/quotabar</code>
-          <button class="copy-btn" type="button" id="copyBtn">Copy</button>
+          <button class="copy-btn" type="button" id="copyBtn" data-i18n="copy">Copy</button>
         </div>
 
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://github.com/Andl4l/quotabar/releases/download/v1.1.0/QuotaBar-1.1.0-arm64.dmg">macOS Apple Silicon (.dmg)</a>
-          <a class="btn btn-secondary" href="https://github.com/Andl4l/quotabar/releases/download/v1.1.0/QuotaBar-1.1.0-x86_64.dmg">macOS Intel (.dmg)</a>
-          <a class="btn btn-secondary" href="https://github.com/Andl4l/quotabar/releases/download/v1.1.0/QuotaBar-1.1.0-win-x64.exe">Windows 10/11 (.exe)</a>
+          <a class="btn btn-primary" href="https://github.com/Andl4l/quotabar/releases/download/v1.1.0/QuotaBar-1.1.0-arm64.dmg" data-i18n="ctaArm">macOS Apple Silicon (.dmg)</a>
+          <a class="btn btn-secondary" href="https://github.com/Andl4l/quotabar/releases/download/v1.1.0/QuotaBar-1.1.0-x86_64.dmg" data-i18n="ctaIntel">macOS Intel (.dmg)</a>
+          <a class="btn btn-secondary" href="https://github.com/Andl4l/quotabar/releases/download/v1.1.0/QuotaBar-1.1.0-win-x64.exe" data-i18n="ctaWin">Windows 10/11 (.exe)</a>
         </div>
-        <div class="meta-line">MIT License · Zero telemetry · Keys stored in macOS Keychain / Windows DPAPI</div>
+        <div class="meta-line" data-i18n="heroMeta">MIT License · Zero telemetry · Keys stored in macOS Keychain / Windows DPAPI</div>
       </div>
 
       <div class="demo-wrap">
@@ -1236,8 +1256,8 @@
           </div>
 
           <div class="demo-notif" id="demoNotif" role="status">
-            <strong>QuotaBar: Low Quota</strong>
-            <span>Antigravity — Gemini · 5-Hour: 14% left</span>
+            <strong data-i18n="lowNotifTitle">QuotaBar: Low Quota</strong>
+            <span data-i18n="lowNotifBody">Antigravity — Gemini · 5-Hour: 14% left</span>
           </div>
 
           <div class="demo-panel" aria-label="Interactive QuotaBar preview">
@@ -1246,39 +1266,39 @@
               <span class="dp-mac-time">17:20</span>
               <span class="dp-win-actions" aria-hidden="true">
                 <span class="dp-win-btn">↻</span>
-                <span class="dp-win-btn">Settings</span>
+                <span class="dp-win-btn" data-i18n="demoSettings">Settings</span>
               </span>
             </div>
 
             <div class="dp-group">Antigravity</div>
             <div class="dp-row">
-              <div class="dp-top"><span>Gemini · 5-Hour</span><strong id="g5Val">71%</strong></div>
+              <div class="dp-top"><span data-i18n="demoG5">Gemini · 5-Hour</span><strong id="g5Val">71%</strong></div>
               <div class="dp-track"><div class="dp-fill" id="g5Bar" style="width:71%;"></div></div>
-              <div class="dp-sub" id="g5Sub">resets in 4h 26m</div>
+              <div class="dp-sub" id="g5Sub" data-i18n="demoResetsNormal">resets in 4h 26m</div>
             </div>
             <div class="dp-row">
-              <div class="dp-top"><span>Gemini · Weekly</span><strong>88%</strong></div>
+              <div class="dp-top"><span data-i18n="demoGW">Gemini · Weekly</span><strong>88%</strong></div>
               <div class="dp-track"><div class="dp-fill" style="width:88%;"></div></div>
-              <div class="dp-sub">resets in 5d 21h</div>
+              <div class="dp-sub" data-i18n="demoResetsWeekly">resets in 5d 21h</div>
             </div>
 
             <div class="dp-group">OpenRouter</div>
             <div class="dp-row">
-              <div class="dp-top"><span>Credit Remaining</span><strong>$15.80 / $20.00</strong></div>
+              <div class="dp-top"><span data-i18n="demoCreditRem">Credit Remaining</span><strong>$15.80 / $20.00</strong></div>
               <div class="dp-track"><div class="dp-fill" style="width:79%;"></div></div>
-              <div class="dp-sub">used $4.20</div>
+              <div class="dp-sub" data-i18n="demoUsedOR">used $4.20</div>
             </div>
 
             <div class="dp-group">Anthropic API</div>
             <div class="dp-row">
-              <div class="dp-top"><span>Month Budget Left</span><strong>$16.90 / $20.00</strong></div>
+              <div class="dp-top"><span data-i18n="demoMonthLeft">Month Budget Left</span><strong>$16.90 / $20.00</strong></div>
               <div class="dp-track"><div class="dp-fill" style="width:84%;"></div></div>
-              <div class="dp-sub">$3.10 spent</div>
+              <div class="dp-sub" data-i18n="demoSpentAnth">$3.10 spent</div>
             </div>
 
             <div class="dp-win-foot" aria-hidden="true">
-              <span>v1.1.0 · DPAPI encrypted</span>
-              <span class="dp-win-btn">Quit</span>
+              <span data-i18n="demoWinFoot">v1.1.0 · DPAPI encrypted</span>
+              <span class="dp-win-btn" data-i18n="demoQuit">Quit</span>
             </div>
           </div>
 
@@ -1307,119 +1327,119 @@
             <button type="button" data-os="win">Windows</button>
           </div>
           <div class="seg" id="modeSeg" role="group" aria-label="Menu bar display mode">
-            <button type="button" data-mode="icon" class="active">Icon</button>
-            <button type="button" data-mode="both">Icon + %</button>
-            <button type="button" data-mode="pct">%</button>
+            <button type="button" data-mode="icon" class="active" data-i18n="modeIcon">Icon</button>
+            <button type="button" data-mode="both" data-i18n="modeBoth">Icon + %</button>
+            <button type="button" data-mode="pct" data-i18n="modePct">%</button>
           </div>
           <button type="button" class="toggle-chip" id="themeBtn">Light</button>
-          <button type="button" class="toggle-chip" id="lowBtn">Test &lt;20%</button>
+          <button type="button" class="toggle-chip" id="lowBtn" data-i18n="testLow">Test &lt;20%</button>
         </div>
       </div>
     </header>
 
     <div class="specs">
-      <div class="spec"><strong>macOS + Windows</strong><span>arm64, x86_64 &amp; win-x64</span></div>
-      <div class="spec"><strong>Swift &amp; .NET 8</strong><span>Native menu bar &amp; tray</span></div>
-      <div class="spec"><strong>Keychain + DPAPI</strong><span>Encrypted locally</span></div>
-      <div class="spec"><strong>0 telemetry</strong><span>Direct API calls only</span></div>
-      <div class="spec"><strong>MIT License</strong><span>Free &amp; auditable</span></div>
+      <div class="spec"><strong data-i18n="spec1T">macOS + Windows</strong><span data-i18n="spec1S">arm64, x86_64 &amp; win-x64</span></div>
+      <div class="spec"><strong data-i18n="spec2T">Swift &amp; .NET 8</strong><span data-i18n="spec2S">Native menu bar &amp; tray</span></div>
+      <div class="spec"><strong data-i18n="spec3T">Keychain + DPAPI</strong><span data-i18n="spec3S">Encrypted locally</span></div>
+      <div class="spec"><strong data-i18n="spec4T">0 telemetry</strong><span data-i18n="spec4S">Direct API calls only</span></div>
+      <div class="spec"><strong data-i18n="spec5T">MIT License</strong><span data-i18n="spec5S">Free &amp; auditable</span></div>
     </div>
 
     <section id="features">
-      <h2>Inside QuotaBar</h2>
-      <p class="sec-lead">Four small, practical features designed so you can check remaining limits without breaking focus or keeping five billing tabs open.</p>
+      <h2 data-i18n="featTitle">Inside QuotaBar</h2>
+      <p class="sec-lead" data-i18n="featLead">Practical features built so you can check remaining limits without breaking focus or keeping five billing tabs open.</p>
 
       <div class="tabs-bar" role="tablist" aria-label="QuotaBar features">
-        <button class="tab-btn" role="tab" id="tab-modes" aria-selected="true" aria-controls="panel-modes" tabindex="0">Menu Bar Modes</button>
-        <button class="tab-btn" role="tab" id="tab-windows" aria-selected="false" aria-controls="panel-windows" tabindex="-1">Windows Tray</button>
-        <button class="tab-btn" role="tab" id="tab-alerts" aria-selected="false" aria-controls="panel-alerts" tabindex="-1">Low-Quota Alerts</button>
-        <button class="tab-btn" role="tab" id="tab-security" aria-selected="false" aria-controls="panel-security" tabindex="-1">Keychain Security</button>
-        <button class="tab-btn" role="tab" id="tab-background" aria-selected="false" aria-controls="panel-background" tabindex="-1">Background &amp; Startup</button>
+        <button class="tab-btn" role="tab" id="tab-modes" aria-selected="true" aria-controls="panel-modes" tabindex="0" data-i18n="tabModes">Menu Bar Modes</button>
+        <button class="tab-btn" role="tab" id="tab-windows" aria-selected="false" aria-controls="panel-windows" tabindex="-1" data-i18n="tabWindows">Windows Tray</button>
+        <button class="tab-btn" role="tab" id="tab-alerts" aria-selected="false" aria-controls="panel-alerts" tabindex="-1" data-i18n="tabAlerts">Low-Quota Alerts</button>
+        <button class="tab-btn" role="tab" id="tab-security" aria-selected="false" aria-controls="panel-security" tabindex="-1" data-i18n="tabSecurity">Keychain Security</button>
+        <button class="tab-btn" role="tab" id="tab-background" aria-selected="false" aria-controls="panel-background" tabindex="-1" data-i18n="tabBackground">Background &amp; Startup</button>
       </div>
 
       <div class="tab-panel" role="tabpanel" id="panel-modes" aria-labelledby="tab-modes">
         <div class="tab-copy">
-          <h3>Fits next to the MacBook notch without clipping</h3>
-          <p>Standard <code>NSPopover</code> windows love overlapping the menu bar on notched MacBooks. QuotaBar uses a borderless floating <code>NSPanel</code> with native frosted material anchored 6px below the bar, automatically sized to the providers you enabled.</p>
+          <h3 data-i18n="pmTitle">Fits next to the MacBook notch without clipping</h3>
+          <p data-i18n-html="pmBody">Standard <code>NSPopover</code> windows love overlapping the menu bar on notched MacBooks. QuotaBar uses a borderless floating <code>NSPanel</code> with native frosted material anchored 6px below the bar, automatically sized to the providers you enabled.</p>
           <ul class="check-list">
-            <li><span class="check-dot">→</span><span>Switch between Icon only, Icon + %, or % only in Settings.</span></li>
-            <li><span class="check-dot">→</span><span>Color-coded bars follow macOS system green, orange, and red.</span></li>
-            <li><span class="check-dot">→</span><span>Light and Dark themes follow your system appearance automatically.</span></li>
-            <li><span class="check-dot">→</span><span>Dismisses instantly on outside click or <code>Esc</code>; no Dock icon.</span></li>
+            <li><span class="check-dot">→</span><span data-i18n-html="pmLi1">Switch between Icon only, Icon + %, or % only in Settings.</span></li>
+            <li><span class="check-dot">→</span><span data-i18n-html="pmLi2">Color-coded bars follow macOS system green, orange, and red.</span></li>
+            <li><span class="check-dot">→</span><span data-i18n-html="pmLi3">Light and Dark themes follow your system appearance automatically.</span></li>
+            <li><span class="check-dot">→</span><span data-i18n-html="pmLi4">Dismisses instantly on outside click or <code>Esc</code>; no Dock icon.</span></li>
           </ul>
         </div>
         <div class="spec-card">
-          <div class="spec-card-title">Display modes &amp; thresholds</div>
+          <div class="spec-card-title" data-i18n="pmCardTitle">Display modes &amp; thresholds</div>
           <div class="preview-strip">
             <div class="mode-row">
-              <span>Icon only (minimal)</span>
+              <span data-i18n="pmRow1">Icon only (minimal)</span>
               <span class="mode-pill">◔</span>
             </div>
             <div class="mode-row">
-              <span>Icon + percent</span>
+              <span data-i18n="pmRow2">Icon + percent</span>
               <span class="mode-pill">◔ 71%</span>
             </div>
             <div class="mode-row">
-              <span>Percent only</span>
+              <span data-i18n="pmRow3">Percent only</span>
               <span class="mode-pill">71%</span>
             </div>
           </div>
           <div class="thresh-grid">
-            <div class="thresh-item"><span class="thresh-dot" style="background:var(--ok);"></span><strong>&ge; 50%</strong><div style="color:var(--subtle);">Healthy</div></div>
-            <div class="thresh-item"><span class="thresh-dot" style="background:var(--warn);"></span><strong>20–49%</strong><div style="color:var(--subtle);">Watch</div></div>
-            <div class="thresh-item"><span class="thresh-dot" style="background:var(--danger);"></span><strong>&lt; 20%</strong><div style="color:var(--subtle);">Alert</div></div>
+            <div class="thresh-item"><span class="thresh-dot" style="background:var(--ok);"></span><strong>&ge; 50%</strong><div style="color:var(--subtle);" data-i18n="thHealthy">Healthy</div></div>
+            <div class="thresh-item"><span class="thresh-dot" style="background:var(--warn);"></span><strong>20–49%</strong><div style="color:var(--subtle);" data-i18n="thWatch">Watch</div></div>
+            <div class="thresh-item"><span class="thresh-dot" style="background:var(--danger);"></span><strong>&lt; 20%</strong><div style="color:var(--subtle);" data-i18n="thAlert">Alert</div></div>
           </div>
         </div>
       </div>
 
       <div class="tab-panel" role="tabpanel" id="panel-alerts" aria-labelledby="tab-alerts" hidden>
         <div class="tab-copy">
-          <h3>Native macOS notifications before you hit a wall</h3>
-          <p>When any tracked quota or monthly budget dips below 20%, QuotaBar sends a standard macOS notification once per drop—so you aren’t spammed every five minutes while finishing a task.</p>
+          <h3 data-i18n="paTitle">Native macOS notifications before you hit a wall</h3>
+          <p data-i18n="paBody">When any tracked quota or monthly budget dips below 20%, QuotaBar sends a standard macOS notification once per drop—so you aren’t spammed every five minutes while finishing a task.</p>
           <ul class="check-list">
-            <li><span class="check-dot">→</span><span>Triggers once when a metric crosses below 20% remaining.</span></li>
-            <li><span class="check-dot">→</span><span>Automatically re-arms only after the quota recovers above 20%.</span></li>
-            <li><span class="check-dot">→</span><span>Opening the panel refreshes stale data (&gt;30s) immediately.</span></li>
-            <li><span class="check-dot">→</span><span>Toggle alerts off anytime from the built-in Settings tab.</span></li>
+            <li><span class="check-dot">→</span><span data-i18n="paLi1">Triggers once when a metric crosses below 20% remaining.</span></li>
+            <li><span class="check-dot">→</span><span data-i18n="paLi2">Automatically re-arms only after the quota recovers above 20%.</span></li>
+            <li><span class="check-dot">→</span><span data-i18n-html="paLi3">Opening the panel refreshes stale data (&gt;30s) immediately.</span></li>
+            <li><span class="check-dot">→</span><span data-i18n="paLi4">Toggle alerts off anytime from the built-in Settings tab.</span></li>
           </ul>
         </div>
         <div class="spec-card">
-          <div class="spec-card-title">Notification preview</div>
+          <div class="spec-card-title" data-i18n="paCardTitle">Notification preview</div>
           <div class="notif-mock">
-            <div class="notif-mock-head"><strong>QuotaBar: Low Quota</strong><span>now</span></div>
-            <p>Antigravity — Gemini · 5-Hour: 14% left</p>
+            <div class="notif-mock-head"><strong data-i18n="lowNotifTitle">QuotaBar: Low Quota</strong><span data-i18n="paNow">now</span></div>
+            <p data-i18n="paMsg1">Antigravity — Gemini · 5-Hour: 14% left</p>
           </div>
           <div class="notif-mock">
-            <div class="notif-mock-head"><strong>QuotaBar: Low Quota</strong><span>14m ago</span></div>
-            <p>Anthropic API — Month Budget Left: 18% left</p>
+            <div class="notif-mock-head"><strong data-i18n="lowNotifTitle">QuotaBar: Low Quota</strong><span data-i18n="paAgo">14m ago</span></div>
+            <p data-i18n="paMsg2">Anthropic API — Month Budget Left: 18% left</p>
           </div>
           <div class="kv-list">
-            <div class="kv-row"><span>Deduplication</span><code>per metric ID</code></div>
-            <div class="kv-row"><span>Re-arm threshold</span><code>&ge; 20% remaining</code></div>
-            <div class="kv-row"><span>Delivery</span><code>macOS Notification Center</code></div>
+            <div class="kv-row"><span data-i18n="paKv1">Deduplication</span><code data-i18n="paKv1V">per metric ID</code></div>
+            <div class="kv-row"><span data-i18n="paKv2">Re-arm threshold</span><code data-i18n="paKv2V">&ge; 20% remaining</code></div>
+            <div class="kv-row"><span data-i18n="paKv3">Delivery</span><code>macOS Notification Center</code></div>
           </div>
         </div>
       </div>
 
       <div class="tab-panel" role="tabpanel" id="panel-security" aria-labelledby="panel-security" hidden>
         <div class="tab-copy">
-          <h3>Keys stay in macOS Keychain. Period.</h3>
-          <p>No plaintext <code>.env</code> files, no JSON blobs sitting in <code>~/.config</code>, and no intermediary backend server. Your browser-level trust boundary stops at your Mac and each provider’s official HTTPS endpoint.</p>
+          <h3 data-i18n="psTitle">Keys stay in macOS Keychain. Period.</h3>
+          <p data-i18n-html="psBody">No plaintext <code>.env</code> files, no JSON blobs sitting in <code>~/.config</code>, and no intermediary backend server. Your trust boundary stops at your Mac and each provider’s official HTTPS endpoint.</p>
           <ul class="check-list">
-            <li><span class="check-dot">→</span><span>Encrypted via Apple’s Security framework under <code>com.andl4l.quotabar</code>.</span></li>
-            <li><span class="check-dot">→</span><span>Direct requests only to OpenRouter, OpenAI, Anthropic, and DeepSeek.</span></li>
-            <li><span class="check-dot">→</span><span>Zero analytics, crash reporters, or update-check beacons.</span></li>
-            <li><span class="check-dot">→</span><span>Full Swift source (~1,000 lines) is open for inspection under MIT.</span></li>
+            <li><span class="check-dot">→</span><span data-i18n-html="psLi1">Encrypted via Apple’s Security framework under <code>com.andl4l.quotabar</code>.</span></li>
+            <li><span class="check-dot">→</span><span data-i18n="psLi2">Direct requests only to OpenRouter, OpenAI, Anthropic, and DeepSeek.</span></li>
+            <li><span class="check-dot">→</span><span data-i18n="psLi3">Zero analytics, crash reporters, or update-check beacons.</span></li>
+            <li><span class="check-dot">→</span><span data-i18n="psLi4">Full Swift source (~1,000 lines) is open for inspection under MIT.</span></li>
           </ul>
         </div>
         <div class="spec-card">
-          <div class="spec-card-title">Keychain layout</div>
+          <div class="spec-card-title" data-i18n="psCardTitle">Keychain layout</div>
           <div class="kv-list" style="margin-bottom:14px;">
-            <div class="kv-row"><span>Service</span><code>com.andl4l.quotabar</code></div>
-            <div class="kv-row"><span>OpenRouter account</span><code>openrouter_key</code></div>
-            <div class="kv-row"><span>OpenAI account</span><code>openai_admin_key</code></div>
-            <div class="kv-row"><span>Anthropic account</span><code>anthropic_admin_key</code></div>
-            <div class="kv-row"><span>DeepSeek account</span><code>deepseek_key</code></div>
+            <div class="kv-row"><span data-i18n="psKv1">Service</span><code>com.andl4l.quotabar</code></div>
+            <div class="kv-row"><span data-i18n="psKv2">OpenRouter account</span><code>openrouter_key</code></div>
+            <div class="kv-row"><span data-i18n="psKv3">OpenAI account</span><code>openai_admin_key</code></div>
+            <div class="kv-row"><span data-i18n="psKv4">Anthropic account</span><code>anthropic_admin_key</code></div>
+            <div class="kv-row"><span data-i18n="psKv5">DeepSeek account</span><code>deepseek_key</code></div>
           </div>
           <pre class="code-snippet">security find-generic-password \
   -s com.andl4l.quotabar \
@@ -1429,42 +1449,42 @@
 
       <div class="tab-panel" role="tabpanel" id="panel-background" aria-labelledby="panel-background" hidden>
         <div class="tab-copy">
-          <h3>Set it once and forget it’s running</h3>
-          <p>QuotaBar registers as an <code>LSUIElement</code> agent app so it never clutters your Dock or App Switcher. Pick a polling cadence that fits how aggressively you burn tokens, or turn auto-refresh off completely.</p>
+          <h3 data-i18n="pbTitle">Set it once and forget it’s running</h3>
+          <p data-i18n-html="pbBody">QuotaBar registers as an <code>LSUIElement</code> agent app so it never clutters your Dock or App Switcher. Pick a polling cadence that fits how aggressively you burn tokens, or turn auto-refresh off completely.</p>
           <ul class="check-list">
-            <li><span class="check-dot">→</span><span>Polling intervals: 1 min, 5 min (default), 15 min, or manual only.</span></li>
-            <li><span class="check-dot">→</span><span>Launch at Login writes a clean per-user LaunchAgent plist.</span></li>
-            <li><span class="check-dot">→</span><span>Only active providers are queried—zero wasted background calls.</span></li>
-            <li><span class="check-dot">→</span><span>Compiled directly with <code>swiftc</code> against system frameworks.</span></li>
+            <li><span class="check-dot">→</span><span data-i18n="pbLi1">Polling intervals: 1 min, 5 min (default), 15 min, or manual only.</span></li>
+            <li><span class="check-dot">→</span><span data-i18n="pbLi2">Launch at Login writes a clean per-user LaunchAgent plist.</span></li>
+            <li><span class="check-dot">→</span><span data-i18n="pbLi3">Only active providers are queried—zero wasted background calls.</span></li>
+            <li><span class="check-dot">→</span><span data-i18n-html="pbLi4">Compiled directly with <code>swiftc</code> against system frameworks.</span></li>
           </ul>
         </div>
         <div class="spec-card">
-          <div class="spec-card-title">Runtime profile</div>
+          <div class="spec-card-title" data-i18n="pbCardTitle">Runtime profile</div>
           <div class="kv-list">
-            <div class="kv-row"><span>Bundle type</span><code>LSUIElement = true</code></div>
-            <div class="kv-row"><span>LaunchAgent</span><code>~/Library/LaunchAgents/com.andl4l.quotabar.plist</code></div>
-            <div class="kv-row"><span>Refresh presets</span><code>1m · 5m · 15m · Off</code></div>
-            <div class="kv-row"><span>Stale threshold on open</span><code>30 seconds</code></div>
-            <div class="kv-row"><span>Target arch</span><code>arm64 · macOS 13+</code></div>
+            <div class="kv-row"><span data-i18n="pbKv1">Bundle type</span><code>LSUIElement = true</code></div>
+            <div class="kv-row"><span data-i18n="pbKv2">LaunchAgent</span><code>~/Library/LaunchAgents/com.andl4l.quotabar.plist</code></div>
+            <div class="kv-row"><span data-i18n="pbKv3">Refresh presets</span><code>1m · 5m · 15m · Off</code></div>
+            <div class="kv-row"><span data-i18n="pbKv4">Stale threshold on open</span><code data-i18n="pbKv4V">30 seconds</code></div>
+            <div class="kv-row"><span data-i18n="pbKv5">Target arch</span><code>arm64 / x86_64 · macOS 13+</code></div>
           </div>
         </div>
       </div>
 
       <div class="tab-panel" role="tabpanel" id="panel-windows" aria-labelledby="tab-windows" hidden>
         <div class="tab-copy">
-          <h3>Native Windows 11 &amp; 10 system tray app</h3>
-          <p>Built on <strong>.NET 8 WinForms</strong> as a single portable executable—no Electron, no browser window, and no separate runtime installer. Left-click the color-coded gauge icon to pop the panel right above the taskbar.</p>
+          <h3 data-i18n="pwTitle">Native Windows 11 &amp; 10 system tray app</h3>
+          <p data-i18n-html="pwBody">Built on <strong>.NET 8 WinForms</strong> as a single portable executable—no Electron, no browser window, and no separate runtime installer. Left-click the color-coded gauge icon to pop the panel right above the taskbar.</p>
           <ul class="check-list">
-            <li><span class="check-dot">→</span><span>Anchors cleanly above the taskbar using <code>WorkingArea</code>; closes on outside click or <code>Esc</code>.</span></li>
-            <li><span class="check-dot">→</span><span>Light and Dark themes sync automatically to <code>AppsUseLightTheme</code> in Windows Settings.</span></li>
-            <li><span class="check-dot">→</span><span>API keys are encrypted per-user with Windows <strong>DPAPI</strong> (<code>ProtectedData</code>).</span></li>
-            <li><span class="check-dot">→</span><span>Low-quota tray balloon alerts (&lt;20%) and optional startup toggle via <code>HKCU\...\Run</code>.</span></li>
+            <li><span class="check-dot">→</span><span data-i18n-html="pwLi1">Anchors cleanly above the taskbar using <code>WorkingArea</code>; closes on outside click or <code>Esc</code>.</span></li>
+            <li><span class="check-dot">→</span><span data-i18n-html="pwLi2">Light and Dark themes sync automatically to <code>AppsUseLightTheme</code> in Windows Settings.</span></li>
+            <li><span class="check-dot">→</span><span data-i18n-html="pwLi3">API keys are encrypted per-user with Windows <strong>DPAPI</strong> (<code>ProtectedData</code>).</span></li>
+            <li><span class="check-dot">→</span><span data-i18n-html="pwLi4">Low-quota tray balloon alerts (&lt;20%) and optional startup toggle via <code>HKCU\...\Run</code>.</span></li>
           </ul>
         </div>
         <div class="spec-card">
-          <div class="spec-card-title">Windows tray preview &amp; layout</div>
+          <div class="spec-card-title" data-i18n="pwCardTitle">Windows tray preview &amp; layout</div>
           <div class="win-mini-bar" aria-label="Mini Windows tray strip">
-            <span>Taskbar · Bottom-right</span>
+            <span data-i18n="pwMiniLbl">Taskbar · Bottom-right</span>
             <span class="win-mini-tray">
               <span>^</span>
               <span class="win-mini-pill">◔ QuotaBar</span>
@@ -1472,57 +1492,57 @@
             </span>
           </div>
           <div class="kv-list">
-            <div class="kv-row"><span>Runtime</span><code>.NET 8 WinForms (self-contained)</code></div>
-            <div class="kv-row"><span>Secrets file</span><code>%LOCALAPPDATA%\QuotaBar\secrets.dat</code></div>
-            <div class="kv-row"><span>Encryption</span><code>Windows DPAPI (CurrentUser)</code></div>
-            <div class="kv-row"><span>Startup key</span><code>HKCU\...\CurrentVersion\Run</code></div>
-            <div class="kv-row"><span>Package</span><code>win-x64 single-file .exe</code></div>
+            <div class="kv-row"><span data-i18n="pwKv1">Runtime</span><code>.NET 8 WinForms (self-contained)</code></div>
+            <div class="kv-row"><span data-i18n="pwKv2">Secrets file</span><code>%LOCALAPPDATA%\QuotaBar\secrets.dat</code></div>
+            <div class="kv-row"><span data-i18n="pwKv3">Encryption</span><code>Windows DPAPI (CurrentUser)</code></div>
+            <div class="kv-row"><span data-i18n="pwKv4">Startup key</span><code>HKCU\...\CurrentVersion\Run</code></div>
+            <div class="kv-row"><span data-i18n="pwKv5">Package</span><code>win-x64 single-file .exe</code></div>
           </div>
         </div>
       </div>
     </section>
 
     <section id="providers">
-      <h2>Supported providers</h2>
-      <p class="sec-lead">Only Antigravity runs by default. External API providers stay hidden until you add a key in Settings.</p>
+      <h2 data-i18n="provTitle">Supported providers</h2>
+      <p class="sec-lead" data-i18n="provLead">Only Antigravity runs by default. External API providers stay hidden until you add a key in Settings.</p>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Provider</th>
-              <th>Metrics</th>
-              <th>Key / Setup</th>
-              <th>Official source</th>
+              <th data-i18n="thProvider">Provider</th>
+              <th data-i18n="thMetrics">Metrics</th>
+              <th data-i18n="thKey">Key / Setup</th>
+              <th data-i18n="thSource">Official source</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong>Antigravity</strong></td>
-              <td>5-hour &amp; weekly quotas + reset countdowns</td>
-              <td><span class="tag tag-ok">Zero config (agy)</span></td>
+              <td data-i18n="pAgyM">5-hour &amp; weekly quotas + reset countdowns</td>
+              <td><span class="tag tag-ok" data-i18n="pAgyK">Zero config (agy)</span></td>
               <td class="mono">agy usage --json</td>
             </tr>
             <tr>
               <td><strong>OpenRouter</strong></td>
-              <td>Remaining key credit &amp; usage</td>
-              <td><span class="tag">API key</span></td>
+              <td data-i18n="pOrM">Remaining key credit &amp; usage</td>
+              <td><span class="tag" data-i18n="pKeyApi">API key</span></td>
               <td class="mono">openrouter.ai/api/v1/auth/key</td>
             </tr>
             <tr>
               <td><strong>OpenAI API</strong></td>
-              <td>Month-to-date spend vs. monthly budget</td>
-              <td><span class="tag">Admin key</span></td>
+              <td data-i18n="pOaM">Month-to-date spend vs. monthly budget</td>
+              <td><span class="tag" data-i18n="pKeyAdmin">Admin key</span></td>
               <td class="mono">api.openai.com/v1/organization/costs</td>
             </tr>
             <tr>
               <td><strong>Anthropic API</strong></td>
-              <td>Month-to-date cost report vs. budget</td>
+              <td data-i18n="pAnM">Month-to-date cost report vs. budget</td>
               <td><span class="tag">Admin key</span></td>
               <td class="mono">api.anthropic.com/v1/organizations/cost_report</td>
             </tr>
             <tr>
               <td><strong>DeepSeek API</strong></td>
-              <td>Live balance (topped-up + bonus)</td>
+              <td data-i18n="pDsM">Live balance (topped-up + bonus)</td>
               <td><span class="tag">API key</span></td>
               <td class="mono">api.deepseek.com/user/balance</td>
             </tr>
@@ -1532,24 +1552,24 @@
     </section>
 
     <section id="how-it-works">
-      <h2>How it works</h2>
-      <p class="sec-lead">Under two minutes from terminal install to live quota numbers, without keeping browser billing consoles pinned all day.</p>
+      <h2 data-i18n="howTitle">How it works</h2>
+      <p class="sec-lead" data-i18n="howLead">Under two minutes from install to live quota numbers, without keeping browser billing consoles pinned all day.</p>
 
       <div class="steps">
         <div class="step-card">
           <div class="step-num">01 / INSTALL</div>
-          <h3>Brew or drag the .dmg</h3>
-          <p>Run <code>brew install --cask Andl4l/tap/quotabar</code> or copy <code>QuotaBar.app</code> to Applications. The full download is 813 KB.</p>
+          <h3 data-i18n="s1T">Brew, .dmg, or .exe</h3>
+          <p data-i18n-html="s1P">Run <code>brew install --cask Andl4l/tap/quotabar</code> on macOS, drag the <code>.dmg</code>, or launch the standalone Windows <code>.exe</code>.</p>
         </div>
         <div class="step-card">
           <div class="step-num">02 / CONNECT</div>
-          <h3>Add only what you use</h3>
-          <p>Antigravity works automatically via <code>agy</code>. Paste OpenRouter, OpenAI, Anthropic, or DeepSeek keys into Settings to store them in Keychain.</p>
+          <h3 data-i18n="s2T">Add only what you use</h3>
+          <p data-i18n-html="s2P">Antigravity works automatically via <code>agy</code>. Paste OpenRouter, OpenAI, Anthropic, or DeepSeek keys into Settings to encrypt them locally.</p>
         </div>
         <div class="step-card">
           <div class="step-num">03 / MONITOR</div>
-          <h3>Glance and get alerted</h3>
-          <p>Check reset countdowns and monthly burn rate right below the menu bar, and get a native notification if any limit drops under 20%.</p>
+          <h3 data-i18n="s3T">Glance and get alerted</h3>
+          <p data-i18n="s3P">Check reset countdowns and monthly burn rate right from your menu bar or tray, and get notified if any limit drops under 20%.</p>
         </div>
       </div>
 
@@ -1557,42 +1577,42 @@
         <table>
           <thead>
             <tr>
-              <th>Metric</th>
+              <th data-i18n="cmpMetric">Metric</th>
               <th class="col-hl">QuotaBar</th>
-              <th>Browser dashboards</th>
-              <th>Electron trackers</th>
+              <th data-i18n="cmpDash">Browser dashboards</th>
+              <th data-i18n="cmpElec">Electron trackers</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Download size</strong></td>
-              <td class="col-hl good">813 KB</td>
-              <td class="bad">N/A (4–5 pinned tabs)</td>
-              <td class="bad">120–240 MB</td>
+              <td><strong data-i18n="cmpR1K">Download size</strong></td>
+              <td class="col-hl good" data-i18n="cmpR1A">813 KB (macOS)</td>
+              <td class="bad" data-i18n="cmpR1B">N/A (4–5 pinned tabs)</td>
+              <td class="bad" data-i18n="cmpR1C">120–240 MB</td>
             </tr>
             <tr>
-              <td><strong>Idle memory</strong></td>
-              <td class="col-hl good">Minimal (native Swift)</td>
-              <td class="bad">~600 MB–1.2 GB across tabs</td>
-              <td class="bad">~200–450 MB</td>
+              <td><strong data-i18n="cmpR2K">Idle memory</strong></td>
+              <td class="col-hl good" data-i18n="cmpR2A">Minimal (native Swift / .NET)</td>
+              <td class="bad" data-i18n="cmpR2B">~600 MB–1.2 GB across tabs</td>
+              <td class="bad" data-i18n="cmpR2C">~200–450 MB</td>
             </tr>
             <tr>
-              <td><strong>Key storage</strong></td>
-              <td class="col-hl good">macOS Keychain</td>
-              <td class="bad">Browser session cookies</td>
-              <td class="bad">Often plaintext JSON</td>
+              <td><strong data-i18n="cmpR3K">Key storage</strong></td>
+              <td class="col-hl good" data-i18n="cmpR3A">Keychain / DPAPI</td>
+              <td class="bad" data-i18n="cmpR3B">Browser session cookies</td>
+              <td class="bad" data-i18n="cmpR3C">Often plaintext JSON</td>
             </tr>
             <tr>
-              <td><strong>Telemetry / relay</strong></td>
-              <td class="col-hl good">None (direct API calls)</td>
-              <td class="bad">Provider analytics</td>
-              <td class="bad">Varies by app</td>
+              <td><strong data-i18n="cmpR4K">Telemetry / relay</strong></td>
+              <td class="col-hl good" data-i18n="cmpR4A">None (direct API calls)</td>
+              <td class="bad" data-i18n="cmpR4B">Provider analytics</td>
+              <td class="bad" data-i18n="cmpR4C">Varies by app</td>
             </tr>
             <tr>
-              <td><strong>Low-quota alerts</strong></td>
-              <td class="col-hl good">Native notification (&lt;20%)</td>
-              <td class="bad">Email after threshold</td>
-              <td class="bad">Sometimes bundled</td>
+              <td><strong data-i18n="cmpR5K">Low-quota alerts</strong></td>
+              <td class="col-hl good" data-i18n="cmpR5A">Native notification (&lt;20%)</td>
+              <td class="bad" data-i18n="cmpR5B">Email after threshold</td>
+              <td class="bad" data-i18n="cmpR5C">Sometimes bundled</td>
             </tr>
           </tbody>
         </table>
@@ -1600,12 +1620,12 @@
     </section>
 
     <section id="reviews">
-      <h2>What developers say</h2>
-      <p class="sec-lead">Notes from engineers who replaced pinned billing tabs and bloated widgets with a tiny Swift menu bar icon.</p>
+      <h2 data-i18n="revTitle">What developers say</h2>
+      <p class="sec-lead" data-i18n="revLead">Notes from engineers who replaced pinned billing tabs and bloated widgets with a tiny menu bar icon.</p>
 
       <div class="reviews-grid">
         <article class="review-card">
-          <p class="review-quote">“Closed four pinned billing tabs the day I installed it. Seeing the 5-hour Antigravity reset countdown without leaving Ghostty is genuinely nice.”</p>
+          <p class="review-quote" data-i18n="r1Q">“Closed four pinned billing tabs the day I installed it. Seeing the 5-hour Antigravity reset countdown without leaving Ghostty is genuinely nice.”</p>
           <div class="review-author">
             <div class="avatar" aria-hidden="true">DK</div>
             <div class="author-meta"><strong>Daniel K.</strong><span>@dkorn · Backend</span></div>
@@ -1613,7 +1633,7 @@
         </article>
 
         <article class="review-card">
-          <p class="review-quote">“813 KB for the whole .dmg in 2026 feels weirdly refreshing. It took maybe thirty seconds to audit the Swift files and confirm zero weird network calls.”</p>
+          <p class="review-quote" data-i18n="r2Q">“813 KB for the whole .dmg in 2026 feels weirdly refreshing. It took maybe thirty seconds to audit the Swift files and confirm zero weird network calls.”</p>
           <div class="review-author">
             <div class="avatar" aria-hidden="true">ML</div>
             <div class="author-meta"><strong>Maja Lind</strong><span>@majalind · Systems</span></div>
@@ -1621,7 +1641,7 @@
         </article>
 
         <article class="review-card">
-          <p class="review-quote">“Caught an eval script chewing through my Anthropic monthly budget at 18% left before I burned past the cap. Paid for the setup time immediately.”</p>
+          <p class="review-quote" data-i18n="r3Q">“Caught an eval script chewing through my Anthropic monthly budget at 18% left before I burned past the cap. Paid for the setup time immediately.”</p>
           <div class="review-author">
             <div class="avatar" aria-hidden="true">RP</div>
             <div class="author-meta"><strong>Rohan Patel</strong><span>@rpatel_ml · ML Eng</span></div>
@@ -1629,7 +1649,7 @@
         </article>
 
         <article class="review-card">
-          <p class="review-quote">“Finally a menu bar panel that respects the MacBook notch. Other popovers kept clipping half the header under the top bezel.”</p>
+          <p class="review-quote" data-i18n="r4Q">“Finally a menu bar panel that respects the MacBook notch. Other popovers kept clipping half the header under the top bezel.”</p>
           <div class="review-author">
             <div class="avatar" aria-hidden="true">TS</div>
             <div class="author-meta"><strong>Tomasz S.</strong><span>@tomsz · iOS Dev</span></div>
@@ -1637,7 +1657,7 @@
         </article>
 
         <article class="review-card">
-          <p class="review-quote">“Storing keys in Keychain instead of a plaintext dotfile should be the bare minimum for tools like this. Glad QuotaBar does it out of the box.”</p>
+          <p class="review-quote" data-i18n="r5Q">“Storing keys in Keychain instead of a plaintext dotfile should be the bare minimum for tools like this. Glad QuotaBar does it out of the box.”</p>
           <div class="review-author">
             <div class="avatar" aria-hidden="true">ER</div>
             <div class="author-meta"><strong>Elena R.</strong><span>@elenar · Security</span></div>
@@ -1645,7 +1665,7 @@
         </article>
 
         <article class="review-card">
-          <p class="review-quote">“I keep OpenRouter and DeepSeek on the icon+percent mode and leave auto-refresh at 5m. Doesn’t show up in Activity Monitor CPU at all.”</p>
+          <p class="review-quote" data-i18n="r6Q">“I keep OpenRouter and DeepSeek on the icon+percent mode and leave auto-refresh at 5m. Doesn’t show up in Activity Monitor CPU at all.”</p>
           <div class="review-author">
             <div class="avatar" aria-hidden="true">JH</div>
             <div class="author-meta"><strong>Jonas H.</strong><span>@jhoff · Indie dev</span></div>
@@ -1655,40 +1675,40 @@
     </section>
 
     <section id="faq">
-      <h2>FAQ</h2>
-      <p class="sec-lead">Short answers to the things people usually check before running a menu bar utility with API keys.</p>
+      <h2 data-i18n="faqTitle">FAQ</h2>
+      <p class="sec-lead" data-i18n="faqLead">Short answers to the things people usually check before running a menu bar utility with API keys.</p>
 
       <div class="faq-list">
         <details class="faq-item" name="faq" open>
-          <summary>Why is the download only 813 KB?</summary>
-          <div class="faq-body">QuotaBar is written in pure Swift using Cocoa, SwiftUI, and Security—frameworks that already ship inside macOS. There is no bundled Chromium, Node runtime, or third-party package tree inflating the binary.</div>
+          <summary data-i18n="fq1Q">Why is the macOS download only ~813 KB?</summary>
+          <div class="faq-body" data-i18n-html="fq1A">QuotaBar is written in pure Swift using Cocoa, SwiftUI, and Security—frameworks that already ship inside macOS. There is no bundled Chromium, Node runtime, or third-party package tree inflating the binary.</div>
         </details>
 
         <details class="faq-item" name="faq">
-          <summary>Is it safe to paste my API keys into QuotaBar?</summary>
-          <div class="faq-body">Yes. Keys are saved directly into your local macOS Keychain under service <code>com.andl4l.quotabar</code> and sent only to the matching provider’s official HTTPS endpoint. There is no backend server, no analytics, and the entire source code is MIT-licensed on GitHub.</div>
+          <summary data-i18n="fq2Q">Is it safe to paste my API keys into QuotaBar?</summary>
+          <div class="faq-body" data-i18n-html="fq2A">Yes. Keys are saved directly into your local macOS Keychain under service <code>com.andl4l.quotabar</code> and sent only to the matching provider’s official HTTPS endpoint. There is no backend server, no analytics, and the entire source code is MIT-licensed on GitHub.</div>
         </details>
 
         <details class="faq-item" name="faq">
-          <summary>Why do OpenAI and Anthropic ask for an Admin key?</summary>
-          <div class="faq-body">Both providers restrict their organization cost endpoints (<code>/v1/organization/costs</code> and <code>/v1/organizations/cost_report</code>) to Admin keys. Regular inference keys return 401/403 when querying spend. You can scope the budget cap right inside QuotaBar Settings (defaults to $20).</div>
+          <summary data-i18n="fq3Q">Why do OpenAI and Anthropic ask for an Admin key?</summary>
+          <div class="faq-body" data-i18n-html="fq3A">Both providers restrict their organization cost endpoints (<code>/v1/organization/costs</code> and <code>/v1/organizations/cost_report</code>) to Admin keys. Regular inference keys return 401/403 when querying spend. You can scope the budget cap right inside QuotaBar Settings (defaults to $20).</div>
         </details>
 
         <details class="faq-item" name="faq">
-          <summary>Does it run on Intel Macs and Windows?</summary>
-          <div class="faq-body">Yes. Starting with <code>v1.1.0</code>, prebuilt binaries ship for <strong>macOS Apple Silicon (<code>arm64</code>)</strong>, <strong>macOS Intel (<code>x86_64</code>)</strong>, and <strong>Windows 10/11 (<code>win-x64</code>)</strong>. On macOS, Homebrew automatically picks the right build for your CPU. On Windows, QuotaBar runs as a standalone single-file system tray app with DPAPI-encrypted key storage (no separate .NET runtime needed).</div>
+          <summary data-i18n="fq4Q">Does it run on Intel Macs and Windows?</summary>
+          <div class="faq-body" data-i18n-html="fq4A">Yes. Starting with <code>v1.1.0</code>, prebuilt binaries ship for <strong>macOS Apple Silicon (<code>arm64</code>)</strong>, <strong>macOS Intel (<code>x86_64</code>)</strong>, and <strong>Windows 10/11 (<code>win-x64</code>)</strong>. On macOS, Homebrew automatically picks the right build for your CPU. On Windows, QuotaBar runs as a standalone single-file system tray app with DPAPI-encrypted key storage (no separate .NET runtime needed).</div>
         </details>
 
         <details class="faq-item" name="faq">
-          <summary>Why does macOS Gatekeeper show a warning on first launch?</summary>
-          <div class="faq-body">Because QuotaBar is an open-source hobby release signed ad-hoc without a paid Apple Developer ID certificate. Right-click <code>QuotaBar.app</code> and choose <strong>Open</strong> once, or run:
+          <summary data-i18n="fq5Q">Why does macOS Gatekeeper show a warning on first launch?</summary>
+          <div class="faq-body" data-i18n-html="fq5A">Because QuotaBar is an open-source hobby release signed ad-hoc without a paid Apple Developer ID certificate. Right-click <code>QuotaBar.app</code> and choose <strong>Open</strong> once, or run:
             <pre>xattr -cr /Applications/QuotaBar.app</pre>
           </div>
         </details>
 
         <details class="faq-item" name="faq">
-          <summary>How do I upgrade or uninstall with Homebrew?</summary>
-          <div class="faq-body">Standard Homebrew cask commands handle both cleanly:
+          <summary data-i18n="fq6Q">How do I upgrade or uninstall with Homebrew?</summary>
+          <div class="faq-body" data-i18n-html="fq6A">Standard Homebrew cask commands handle both cleanly:
             <pre>brew upgrade --cask quotabar
 brew uninstall --cask quotabar</pre>
           </div>
@@ -1697,77 +1717,82 @@ brew uninstall --cask quotabar</pre>
     </section>
 
     <section id="install">
-      <h2>Install</h2>
-      <p class="sec-lead">Pick your platform below. Homebrew automatically installs the Apple Silicon or Intel build on macOS; Windows ships as a portable single-file <code>.exe</code>.</p>
+      <h2 data-i18n="instTitle">Install</h2>
+      <p class="sec-lead" data-i18n-html="instLead">Pick your platform below. Homebrew automatically installs the Apple Silicon or Intel build on macOS; Windows ships as a portable single-file <code>.exe</code>.</p>
 
       <div class="install-grid">
         <div>
           <div class="dl-grid">
             <a class="dl-card" href="https://github.com/Andl4l/quotabar/releases/download/v1.1.0/QuotaBar-1.1.0-arm64.dmg">
-              <strong>macOS Apple Silicon</strong>
+              <strong data-i18n="dlArmT">macOS Apple Silicon</strong>
               <span>M1 / M2 / M3 / M4</span>
-              <em>Download .dmg →</em>
+              <em data-i18n="dlArmCta">Download .dmg →</em>
             </a>
             <a class="dl-card" href="https://github.com/Andl4l/quotabar/releases/download/v1.1.0/QuotaBar-1.1.0-x86_64.dmg">
-              <strong>macOS Intel</strong>
+              <strong data-i18n="dlIntelT">macOS Intel</strong>
               <span>x86_64 · macOS 13+</span>
-              <em>Download .dmg →</em>
+              <em data-i18n="dlIntelCta">Download .dmg →</em>
             </a>
             <a class="dl-card" href="https://github.com/Andl4l/quotabar/releases/download/v1.1.0/QuotaBar-1.1.0-win-x64.exe">
-              <strong>Windows 10 / 11</strong>
-              <span>win-x64 · standalone</span>
-              <em>Download .exe →</em>
+              <strong data-i18n="dlWinT">Windows 10 / 11</strong>
+              <span data-i18n="dlWinS">win-x64 · standalone</span>
+              <em data-i18n="dlWinCta">Download .exe →</em>
             </a>
           </div>
 
           <div class="install-row">
             <code>brew install --cask Andl4l/tap/quotabar</code>
-            <button class="copy-btn" type="button" data-copy="brew install --cask Andl4l/tap/quotabar">Copy</button>
+            <button class="copy-btn" type="button" data-copy="brew install --cask Andl4l/tap/quotabar" data-i18n="copy">Copy</button>
           </div>
           <div class="cta-row">
-            <a class="btn btn-secondary" href="https://github.com/Andl4l/quotabar/releases/latest" target="_blank" rel="noreferrer">All release assets</a>
-            <a class="btn btn-secondary" href="https://github.com/Andl4l/quotabar" target="_blank" rel="noreferrer">Source Code</a>
+            <a class="btn btn-secondary" href="https://github.com/Andl4l/quotabar/releases/latest" target="_blank" rel="noreferrer" data-i18n="btnAllAssets">All release assets</a>
+            <a class="btn btn-secondary" href="https://github.com/Andl4l/quotabar" target="_blank" rel="noreferrer" data-i18n="btnSource">Source Code</a>
           </div>
 
           <details class="gk">
-            <summary>First launch note (macOS Gatekeeper &amp; Windows SmartScreen)</summary>
-            <p><strong>macOS:</strong> QuotaBar is signed ad-hoc without a paid Apple Developer ID. Right-click <code>QuotaBar.app</code> and choose <strong>Open</strong>, or clear quarantine in Terminal:</p>
+            <summary data-i18n="gkTitle">First launch note (macOS Gatekeeper &amp; Windows SmartScreen)</summary>
+            <p data-i18n-html="gkMac"><strong>macOS:</strong> QuotaBar is signed ad-hoc without a paid Apple Developer ID. Right-click <code>QuotaBar.app</code> and choose <strong>Open</strong>, or clear quarantine in Terminal:</p>
             <pre>xattr -cr /Applications/QuotaBar.app</pre>
-            <p style="margin-top:10px;"><strong>Windows:</strong> Because the standalone <code>.exe</code> is unsigned, SmartScreen may warn once. Click <strong>More info → Run anyway</strong>.</p>
+            <p style="margin-top:10px;" data-i18n-html="gkWin"><strong>Windows:</strong> Because the standalone <code>.exe</code> is unsigned, SmartScreen may warn once. Click <strong>More info → Run anyway</strong>.</p>
           </details>
         </div>
 
         <aside class="changelog-card" aria-label="Release notes and roadmap">
-          <h3>v1.1.0 <span>Multi-platform release</span></h3>
+          <h3>v1.1.0 <span data-i18n="clBadge">Multi-platform release</span></h3>
           <ul class="cl-list">
-            <li>Added native <strong>macOS Intel (<code>x86_64</code>)</strong> build &amp; Homebrew universal cask</li>
-            <li>Added standalone <strong>Windows 10/11 (<code>win-x64</code>)</strong> system tray app (.NET 8)</li>
-            <li>Windows DPAPI encryption for API keys + Light/Dark auto theme</li>
-            <li>All 5 providers: Antigravity, OpenRouter, OpenAI, Anthropic, DeepSeek</li>
-            <li>Low-quota alerts (&lt;20%), auto-refresh (1m / 5m / 15m / Off), startup toggle</li>
+            <li data-i18n-html="cl1">Added native <strong>macOS Intel (<code>x86_64</code>)</strong> build &amp; Homebrew universal cask</li>
+            <li data-i18n-html="cl2">Added standalone <strong>Windows 10/11 (<code>win-x64</code>)</strong> system tray app (.NET 8)</li>
+            <li data-i18n-html="cl3">Windows DPAPI encryption for API keys + Light/Dark auto theme</li>
+            <li data-i18n="cl4">All 5 providers: Antigravity, OpenRouter, OpenAI, Anthropic, DeepSeek</li>
+            <li data-i18n-html="cl5">Low-quota alerts (&lt;20%), auto-refresh (1m / 5m / 15m / Off), startup toggle</li>
           </ul>
           <div class="cl-links">
-            <span>Next: more providers &amp; Linux tray</span>
-            <a href="https://github.com/Andl4l/quotabar/issues" target="_blank" rel="noreferrer">Suggest on GitHub Issues →</a>
+            <span data-i18n="clNext">Next: more providers &amp; Linux tray</span>
+            <a href="https://github.com/Andl4l/quotabar/issues" target="_blank" rel="noreferrer" data-i18n="clSuggest">Suggest on GitHub Issues →</a>
           </div>
         </aside>
       </div>
     </section>
 
     <footer>
-      <span>QuotaBar v1.1.0 · MIT License · By <a href="https://github.com/Andl4l" target="_blank" rel="noreferrer">Andl4l</a></span>
+      <span><span data-i18n="footCopy">QuotaBar v1.1.0 · MIT License · By</span> <a href="https://github.com/Andl4l" target="_blank" rel="noreferrer">Andl4l</a></span>
       <div class="foot-links">
-        <a href="#features">Features</a>
-        <a href="#providers">Providers</a>
-        <a href="#faq">FAQ</a>
+        <a href="#features" data-i18n="navFeatures">Features</a>
+        <a href="#providers" data-i18n="navProviders">Providers</a>
+        <a href="#faq" data-i18n="navFaq">FAQ</a>
         <a href="https://github.com/Andl4l/quotabar" target="_blank" rel="noreferrer">GitHub</a>
-        <a href="https://github.com/Andl4l/homebrew-tap" target="_blank" rel="noreferrer">Homebrew Tap</a>
-        <a href="https://github.com/Andl4l/quotabar/releases" target="_blank" rel="noreferrer">Releases</a>
+        <a href="https://github.com/Andl4l/homebrew-tap" target="_blank" rel="noreferrer" data-i18n="footTap">Homebrew Tap</a>
+        <a href="https://github.com/Andl4l/quotabar/releases" target="_blank" rel="noreferrer" data-i18n="footRel">Releases</a>
       </div>
     </footer>
   </div>
 
+  <script src="i18n.js"></script>
   <script>
+    const I18N = window.QUOTABAR_I18N || {};
+    const SUPPORTED_LANGS = Object.keys(I18N);
+    const langSelect = document.getElementById("langSelect");
+
     const stage = document.getElementById("demoStage");
     const mbIcon = document.getElementById("mbIcon");
     const mbPct = document.getElementById("mbPct");
@@ -1783,9 +1808,62 @@ brew uninstall --cask quotabar</pre>
     const themeBtn = document.getElementById("themeBtn");
     const lowBtn = document.getElementById("lowBtn");
 
+    let isLow = false;
+    let currentLang = "en";
+
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || (I18N.en && I18N.en[key]) || "";
+    }
+
+    function updateDynamicDemoLabels() {
+      themeBtn.textContent = stage.dataset.preview === "dark" ? t("themeLight") : t("themeDark");
+      g5Sub.textContent = isLow ? t("demoResetsLow") : t("demoResetsNormal");
+    }
+
+    function detectInitialLang() {
+      try {
+        const saved = localStorage.getItem("quotabar_lang");
+        if (saved && SUPPORTED_LANGS.includes(saved)) return saved;
+      } catch {}
+      const candidates = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"]);
+      for (const raw of candidates) {
+        if (!raw) continue;
+        const code = raw.toLowerCase().split("-")[0];
+        if (SUPPORTED_LANGS.includes(code)) return code;
+      }
+      return "en";
+    }
+
+    function applyLanguage(lang) {
+      currentLang = SUPPORTED_LANGS.includes(lang) ? lang : "en";
+      document.documentElement.lang = currentLang;
+      if (langSelect) langSelect.value = currentLang;
+      const titleText = t("pageTitle");
+      if (titleText) document.title = titleText;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const val = t(el.dataset.i18n);
+        if (val) el.textContent = val;
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+        const val = t(el.dataset.i18nHtml);
+        if (val) el.innerHTML = val;
+      });
+      updateDynamicDemoLabels();
+    }
+
     if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
       stage.dataset.preview = "light";
-      themeBtn.textContent = "Dark";
+    }
+
+    applyLanguage(detectInitialLang());
+
+    if (langSelect) {
+      langSelect.addEventListener("change", () => {
+        const chosen = langSelect.value;
+        try { localStorage.setItem("quotabar_lang", chosen); } catch {}
+        applyLanguage(chosen);
+      });
     }
 
     document.querySelectorAll("#osSeg button").forEach((btn) => {
@@ -1819,10 +1897,9 @@ brew uninstall --cask quotabar</pre>
     themeBtn.addEventListener("click", () => {
       const next = stage.dataset.preview === "dark" ? "light" : "dark";
       stage.dataset.preview = next;
-      themeBtn.textContent = next === "dark" ? "Light" : "Dark";
+      updateDynamicDemoLabels();
     });
 
-    let isLow = false;
     lowBtn.addEventListener("click", () => {
       isLow = !isLow;
       lowBtn.classList.toggle("active", isLow);
@@ -1834,7 +1911,7 @@ brew uninstall --cask quotabar</pre>
       g5Val.classList.toggle("low", isLow);
       mbItem.classList.toggle("low", isLow);
       winTrayGauge.classList.toggle("low", isLow);
-      g5Sub.textContent = isLow ? "resets in 42m" : "resets in 4h 26m";
+      updateDynamicDemoLabels();
       const needlePath = isLow ? "M12 14L7.2 10.6" : "M12 14L16 9.5";
       mbNeedle.setAttribute("d", needlePath);
       winNeedle.setAttribute("d", needlePath);
@@ -1880,11 +1957,10 @@ brew uninstall --cask quotabar</pre>
       button.addEventListener("click", async () => {
         try {
           await navigator.clipboard.writeText(text);
-          const orig = button.textContent;
-          button.textContent = "Copied";
-          setTimeout(() => button.textContent = orig, 1400);
+          button.textContent = t("copied");
+          setTimeout(() => button.textContent = t("copy"), 1400);
         } catch {
-          button.textContent = "Select";
+          button.textContent = t("copyFail");
         }
       });
     }
