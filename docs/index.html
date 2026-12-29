@@ -1151,6 +1151,22 @@
     }
     .cl-links a:hover { text-decoration: underline; }
 
+
+    /* Cross-promo suite */
+    .more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 640px) { .more-grid { grid-template-columns: 1fr; } }
+    .more-card {
+      display: flex; flex-direction: column; gap: 8px; padding: 20px;
+      border-radius: 13px; border: 1px solid var(--border-strong);
+      background: var(--surface); color: var(--text); text-decoration: none;
+      transition: border-color 0.13s ease, transform 0.13s ease;
+    }
+    .more-card:hover { border-color: var(--text); transform: translateY(-2px); }
+    .more-head { display: flex; align-items: center; gap: 10px; }
+    .more-head strong { font-size: 15.5px; }
+    .more-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .more-card em { font-style: normal; font-size: 12.5px; font-weight: 600; color: var(--ok); }
+
     /* Gatekeeper block */
     details.gk {
       margin-top: 18px;
@@ -1829,6 +1845,30 @@ brew uninstall --cask quotabar</pre>
             <a href="https://github.com/Andl4l/quotabar/issues" target="_blank" rel="noreferrer" data-i18n="clSuggest">Suggest on GitHub Issues →</a>
           </div>
         </aside>
+      </div>
+    </section>
+
+
+    <section id="more">
+      <h2 data-i18n="moreTitle">More utilities by Andl4l</h2>
+      <p class="sec-lead" data-i18n="moreLead">Same clean native approach — tiny Swift binaries, zero telemetry, one Homebrew tap.</p>
+      <div class="more-grid">
+        <a class="more-card" href="https://andl4l.github.io/mac-suite/dropshelf/">
+          <div class="more-head">
+            <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#101828"/><path d="M16 37v8a4 4 0 0 0 4 4h24a4 4 0 0 0 4-4v-8" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 16v21m-9-8 9 9 9-9" fill="none" stroke="#fff" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <strong>DropShelf</strong>
+          </div>
+          <p data-i18n="moreDsP">Floating drag-and-drop shelf anchored to your screen edge. Park files, folders, and snippets while switching spaces.</p>
+          <em data-i18n="moreDsCta">Open DropShelf →</em>
+        </a>
+        <a class="more-card" href="https://andl4l.github.io/mac-suite/snapocr/">
+          <div class="more-head">
+            <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#171228"/><path d="M16 24v-6a2 2 0 0 1 2-2h6M40 16h6a2 2 0 0 1 2 2v6M48 40v6a2 2 0 0 1-2 2h-6M24 48h-6a2 2 0 0 1-2-2v-6" fill="none" stroke="#a78bfa" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 27h18M23 34h14M23 41h9" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
+            <strong>SnapOCR</strong>
+          </div>
+          <p data-i18n="moreSoP">Press Cmd+Shift+2, select any screen region, and copy Russian + English text offline with Apple Vision OCR.</p>
+          <em data-i18n="moreSoCta">Open SnapOCR →</em>
+        </a>
       </div>
     </section>
 
