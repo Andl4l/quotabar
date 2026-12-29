@@ -213,12 +213,6 @@ window.QUOTABAR_I18N = {
     footCopy: "QuotaBar v1.1.0 · MIT License · By",
     footTap: "Homebrew Tap",
     footRel: "Releases",
-    moreTitle: "Weitere Tools von Andl4l",
-    moreLead: "Derselbe schlanke Ansatz — natives Swift, keine Telemetrie, ein Homebrew-Tap.",
-    moreDsP: "Schwebende Ablage am Bildschirmrand für Dateien, Ordner und Text beim Wechseln von Spaces.",
-    moreDsCta: "DropShelf öffnen →",
-    moreSoP: "Cmd+Shift+2 drücken, Bereich wählen und Text offline per Apple Vision OCR kopieren.",
-    moreSoCta: "SnapOCR öffnen →",
     moreTitle: "More utilities by Andl4l",
     moreLead: "Same clean native approach — tiny Swift binaries, zero telemetry, one Homebrew tap.",
     moreDsP: "Floating drag-and-drop shelf anchored to your screen edge. Park files, folders, and snippets while switching spaces.",
@@ -662,7 +656,13 @@ window.QUOTABAR_I18N = {
     clSuggest: "Auf GitHub Issues vorschlagen →",
     footCopy: "QuotaBar v1.1.0 · MIT-Lizenz · Von",
     footTap: "Homebrew Tap",
-    footRel: "Releases"
+    footRel: "Releases",
+    moreTitle: "Weitere Tools von Andl4l",
+    moreLead: "Derselbe schlanke Ansatz — natives Swift, keine Telemetrie, ein Homebrew-Tap.",
+    moreDsP: "Schwebende Ablage am Bildschirmrand für Dateien, Ordner und Text beim Wechseln von Spaces.",
+    moreDsCta: "DropShelf öffnen →",
+    moreSoP: "Cmd+Shift+2 drücken, Bereich wählen und Text offline per Apple Vision OCR kopieren.",
+    moreSoCta: "SnapOCR öffnen →"
   },
 
   es: {
