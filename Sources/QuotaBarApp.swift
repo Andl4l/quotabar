@@ -32,6 +32,9 @@ final class QuotaStore: ObservableObject {
             updateLaunchAgent(enabled: launchAtLogin)
         }
     }
+    @Published var keepAwake: Bool = false
+    @Published var keepAwakeLidClosed: Bool = false
+    @Published var sleepStatusError: String?
 
     // Editable settings buffers (synced with Keychain on save)
     @Published var openRouterKey: String = ""
@@ -45,10 +48,95 @@ final class QuotaStore: ObservableObject {
     var onLayoutUpdate: (() -> Void)?
     var onScheduleUpdate: (() -> Void)?
 
+    private var caffeinateProcess: Process?
     private var lastFetchAttempt: Date?
     private var notifiedLowIds: Set<String> = []
     private let launchAgentURL = FileManager.default.homeDirectoryForCurrentUser
         .appendingPathComponent("Library/LaunchAgents/com.andl4l.quotabar.plist")
+
+    // MARK: - Sleep Prevention
+
+    func setKeepAwake(_ enabled: Bool) {
+        sleepStatusError = nil
+        if enabled {
+            startCaffeinate()
+            keepAwake = true
+        } else {
+            if keepAwakeLidClosed {
+                // Best-effort restore system sleep before disabling keep-awake
+                if !runPmsetDisableSleep(false) {
+                    sleepStatusError = "Run: sudo pmset -a disablesleep 0"
+                }
+                keepAwakeLidClosed = false
+            }
+            stopCaffeinate()
+            keepAwake = false
+        }
+        onLayoutUpdate?()
+    }
+
+    func setKeepAwakeLidClosed(_ enabled: Bool) {
+        sleepStatusError = nil
+        if !keepAwake && enabled {
+            startCaffeinate()
+            keepAwake = true
+        }
+        if runPmsetDisableSleep(enabled) {
+            keepAwakeLidClosed = enabled
+        } else {
+            // User cancelled admin prompt or pmset failed — keep truthful state
+            keepAwakeLidClosed = !enabled ? keepAwakeLidClosed : false
+            if enabled {
+                sleepStatusError = "Admin prompt cancelled"
+            }
+        }
+        onLayoutUpdate?()
+    }
+
+    private func startCaffeinate() {
+        stopCaffeinate()
+        let proc = Process()
+        proc.executableURL = URL(fileURLWithPath: "/usr/bin/caffeinate")
+        let pid = ProcessInfo.processInfo.processIdentifier
+        proc.arguments = ["-i", "-s", "-w", "\(pid)"]
+        do {
+            try proc.run()
+            caffeinateProcess = proc
+        } catch {
+            sleepStatusError = "Failed to start caffeinate"
+        }
+    }
+
+    private func stopCaffeinate() {
+        if let proc = caffeinateProcess, proc.isRunning {
+            proc.terminate()
+        }
+        caffeinateProcess = nil
+    }
+
+    private func runPmsetDisableSleep(_ disable: Bool) -> Bool {
+        let val = disable ? "1" : "0"
+        let script = "do shell script \"/usr/bin/pmset -a disablesleep \(val)\" with administrator privileges"
+        let proc = Process()
+        proc.executableURL = URL(fileURLWithPath: "/usr/bin/osascript")
+        proc.arguments = ["-e", script]
+        do {
+            try proc.run()
+            proc.waitUntilExit()
+            return proc.terminationStatus == 0
+        } catch {
+            return false
+        }
+    }
+
+    func cleanupSleepPrevention() {
+        if keepAwakeLidClosed {
+            _ = runPmsetDisableSleep(false)
+            keepAwakeLidClosed = false
+        }
+        stopCaffeinate()
+        keepAwake = false
+    }
 
     init() {
         let modeRaw = UserDefaults.standard.string(forKey: "barDisplayMode") ?? BarDisplayMode.iconOnly.rawValue
@@ -415,6 +503,53 @@ struct QuotaPanelView: View {
 
         Divider()
 
+        // Sleep prevention controls (off by default — zero impact when disabled)
+        VStack(alignment: .leading, spacing: 5) {
+            HStack(spacing: 7) {
+                Image(systemName: store.keepAwake ? "cup.and.saucer.fill" : "cup.and.saucer")
+                    .font(.system(size: 11.5, weight: .medium))
+                    .foregroundColor(store.keepAwake ? Color(nsColor: .systemOrange) : .secondary)
+                    .frame(width: 14)
+                Text("Keep Mac awake")
+                    .font(.system(size: 12, weight: .medium))
+                Spacer()
+                Toggle("", isOn: Binding(
+                    get: { store.keepAwake },
+                    set: { store.setKeepAwake($0) }
+                ))
+                .toggleStyle(.switch)
+                .controlSize(.mini)
+                .labelsHidden()
+            }
+
+            if store.keepAwake {
+                VStack(alignment: .leading, spacing: 2) {
+                    Toggle("Stay awake with lid closed", isOn: Binding(
+                        get: { store.keepAwakeLidClosed },
+                        set: { store.setKeepAwakeLidClosed($0) }
+                    ))
+                    .toggleStyle(.checkbox)
+                    .controlSize(.small)
+                    .font(.system(size: 11))
+                    .help("Requires admin password (pmset disablesleep 1). Turn off before putting your Mac in a bag.")
+
+                    Text("Admin password · turn off before bagging Mac")
+                        .font(.system(size: 9.5))
+                        .foregroundColor(.secondary)
+                        .padding(.leading, 18)
+                }
+                .padding(.top, 1)
+            }
+
+            if let err = store.sleepStatusError {
+                Text(err)
+                    .font(.system(size: 10))
+                    .foregroundColor(Color(nsColor: .systemOrange))
+            }
+        }
+
+        Divider()
+
         HStack(spacing: 8) {
             Button(action: {
                 store.showingSettings = true
@@ -755,6 +890,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationWillTerminate(_ notification: Notification) {
+        store.cleanupSleepPrevention()
         removeDismissMonitors()
         borderObserver?.invalidate()
         timer?.invalidate()
