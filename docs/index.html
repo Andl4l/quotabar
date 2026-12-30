@@ -1872,6 +1872,17 @@ brew uninstall --cask quotabar</pre>
       </div>
     </section>
 
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;margin:28px 0 32px;border-radius:14px;border:1px solid var(--border-strong);background:var(--surface);">
+      <div>
+        <strong style="display:block;font-size:15.5px;margin-bottom:3px;">Questions, feedback, or feature ideas?</strong>
+        <span style="font-size:13.5px;color:var(--muted);">Start a discussion or report an issue directly on GitHub.</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:9px;">
+        <a class="btn btn-primary" href="https://github.com/Andl4l/quotabar/discussions" target="_blank" rel="noreferrer">GitHub Discussions →</a>
+        <a class="btn btn-secondary" href="https://github.com/Andl4l/quotabar/issues/new" target="_blank" rel="noreferrer">Report a Bug →</a>
+      </div>
+    </div>
+
     <footer>
       <span><span data-i18n="footCopy">QuotaBar v1.1.0 · MIT License · By</span> <a href="https://github.com/Andl4l" target="_blank" rel="noreferrer">Andl4l</a></span>
       <div class="foot-links">
@@ -2064,6 +2075,21 @@ brew uninstall --cask quotabar</pre>
     }
     wireCopy(document.getElementById("copyBtn"), document.getElementById("brewCmd").textContent);
     document.querySelectorAll("[data-copy]").forEach((b) => wireCopy(b, b.dataset.copy));
+
+    // Lightweight session-deduped traffic & download tracking
+    if (location.protocol === "https:") {
+      try {
+        if (!sessionStorage.getItem("hit_quotabar")) {
+          sessionStorage.setItem("hit_quotabar", "1");
+          fetch("https://abacus.jasoncameron.dev/hit/andl4l-sites/quotabar", { keepalive: true }).catch(() => {});
+        }
+      } catch {}
+      document.querySelectorAll('a[href$=".dmg"], a[href$=".exe"]').forEach((a) => {
+        a.addEventListener("click", () => {
+          fetch("https://abacus.jasoncameron.dev/hit/andl4l-sites/dl-quotabar", { keepalive: true }).catch(() => {});
+        });
+      });
+    }
   </script>
 </body>
 </html>
